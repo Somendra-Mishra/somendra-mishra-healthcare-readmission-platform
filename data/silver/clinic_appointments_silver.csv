@@ -1,0 +1,300 @@
+appointment_id,patient_id,doctor_id,appointment_date,status,status_raw,patient_name,city,age,age_valid,patient_match,doctor_name,specialization,doctor_match,quality_flag,is_trustworthy
+A00001,P01059,D4368,2026-10-20,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00002,P05697,D2080,2026-10-02,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00003,P05848,D4557,2026-10-04,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00004,P03686,D0897,2026-10-12,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00005,P06195,D0962,2026-10-18,Completed,completed ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00006,P00735,D1504,2026-10-14,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00007,P02895,D1329,2026-10-19,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00008,P04470,D6046,2026-10-20,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00009,P03586,D2513,2026-10-18,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00010,P05991,D2667,2026-10-18,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00011,P00230,D2324,2026-10-10,Unknown,,Patient 00230,Faridabad,43.0,True,True,,,False,unknown_doctor|unknown_status,False
+A00012,P02310,D9999,2026-10-12,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00014,P05088,D1617,2026-10-01,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00015,P04121,D4953,2026-10-09,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00016,P03833,D2873,2026-10-19,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00017,P06194,D0953,2026-10-10,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00018,P05226,D2075,2026-10-12,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00019,P00433,D5620,2026-10-14,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00020,P03375,D6023,2026-10-17,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00021,P04114,D3619,2026-10-03,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00022,P04090,D4502,2026-10-03,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00023,P02297,D1219,2026-10-12,Completed,completed ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00024,P00416,D4063,2026-10-06,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00025,P04536,D4714,2026-10-04,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00026,P05514,D0093,2026-10-09,Completed,Completed,,,,,False,Doctor 0093,Pediatrics,True,unknown_patient,False
+A00027,P00689,D2596,2026-10-15,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00028,P00199,D1131,2026-10-17,Completed,Completed,Patient 00199,Rewari,22.0,True,True,,,False,unknown_doctor,False
+A00029,P05275,D2770,2026-10-07,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00030,P01211,D3855,2026-10-16,Cancelled,cancelled ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00031,P02558,D0662,2026-10-19,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00032,P05696,D1560,2026-10-19,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00033,P05200,D1338,2026-10-16,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00034,P03490,D4915,2026-10-20,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00035,P02303,D2543,2026-10-07,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00036,P02896,D0841,2026-10-12,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00037,P04792,D1924,2026-10-11,Cancelled,cancelled ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00038,P02679,D5934,2026-10-12,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00039,P05292,D6161,2026-10-17,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00040,P05121,D1341,2026-10-06,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00041,P02945,D1468,2026-10-04,Cancelled,cancelled ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00042,P03872,D2227,2026-10-15,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00043,P02911,D0108,2026-10-15,Completed,completed ,,,,,False,Doctor 0108,Pediatrics,True,unknown_patient,False
+A00044,P05390,D4577,2026-10-19,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00045,P03114,D2373,2026-10-08,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00046,P02298,D0864,2026-10-09,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00047,P04585,D1937,2026-10-02,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00048,P00471,D4594,2026-10-12,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00049,P01346,D0807,2026-10-06,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00050,P02931,D3664,2026-10-12,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00051,P03450,D0200,2026-10-18,Completed,Completed,,,,,False,Doctor 0200,General Medicine,True,unknown_patient,False
+A00052,P04664,D2223,2026-10-03,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00053,P04325,D0602,2026-10-18,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00054,P02668,D0093,2026-10-18,Completed,Completed,,,,,False,Doctor 0093,Pediatrics,True,unknown_patient,False
+A00055,P03229,D6186,2026-10-19,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00056,P05979,D0703,2026-10-20,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00057,P05508,D3927,2026-10-11,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00058,P00679,D5168,2026-10-05,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00059,P01090,D3444,2026-10-02,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00060,P04507,D5170,2026-10-02,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00061,P00042,D2003,2026-10-05,Completed,Completed,Patient 00042,Faridabad,18.0,True,True,,,False,unknown_doctor,False
+A00062,P04525,D1032,2026-10-06,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00063,P03563,D4977,2026-10-03,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00064,P05327,D0902,2026-10-14,Completed,completed ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00065,P06198,D6030,2026-10-06,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00066,P00154,D5278,2026-10-06,Completed,Completed,Patient 00154,Faridabad,47.0,True,True,,,False,unknown_doctor,False
+A00067,P00218,D2048,2026-10-13,Completed,Completed,Patient 00218,Faridabad,23.0,True,True,,,False,unknown_doctor,False
+A00068,P00108,D5294,2026-10-05,Completed,Completed,Patient 00108,Gurugram,26.0,True,True,,,False,unknown_doctor,False
+A00069,P03997,D2206,2026-10-17,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00070,P04824,D6018,2026-10-06,Completed,completed ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00071,P06131,D6076,2026-10-19,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00072,P00335,D3661,2026-10-15,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00073,P06142,D6084,2026-10-05,Completed,completed ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00074,P03602,D6091,2026-10-05,Completed,COMPLETE,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00075,P03227,D1775,2026-10-18,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00076,P01923,D3475,2026-10-01,Completed,completed ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00077,P03492,D5006,2026-10-12,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00078,P05178,D0077,2026-10-12,Completed,Completed,,,,,False,Doctor 0077,Orthopedics,True,unknown_patient,False
+A00079,P04850,D0930,2026-10-06,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00080,P01694,D4724,2026-10-01,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00081,P02765,D3303,2026-10-06,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00082,P03577,D2678,2026-10-20,Completed,completed ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00083,P02715,D5442,2026-10-13,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00084,P01382,D1432,2026-10-11,Completed,completed ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00085,P03400,D3392,2026-10-20,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00086,P04394,D5806,2026-10-15,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00087,P04736,D4045,2026-10-15,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00088,P01759,D2499,2026-10-08,Completed,COMPLETE,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00089,P03568,D4161,2026-10-10,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00090,P00906,D3423,2026-10-17,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00091,P04330,D2272,2026-10-03,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00092,P01604,D0472,2026-10-14,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00093,P00453,D4498,2026-10-14,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00094,P04538,D2450,2026-10-17,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00095,P04573,D4766,2026-10-10,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00096,P01611,D3153,2026-10-10,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00097,P01548,D0914,2026-10-15,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00098,P02509,D2704,2026-10-06,Completed,COMPLETE,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00099,P05899,D4231,2026-10-06,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00100,P00602,D1420,2026-10-04,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00101,P00261,D3635,2026-10-17,Completed,Completed,Patient 00261,Delhi,49.0,True,True,,,False,unknown_doctor,False
+A00102,P01475,D0267,2026-10-19,No-show,No-show,,,,,False,Doctor 0267,Orthopedics,True,unknown_patient,False
+A00103,P03349,D3274,2026-10-07,Completed,completed ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00104,P02067,D3135,2026-10-09,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00105,P04349,D1000,2026-10-11,Cancelled,cancelled ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00106,P02789,D4165,2026-10-18,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00107,P04068,D1645,2026-10-05,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00108,P04508,D1168,2026-10-10,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00109,P03975,D1570,2026-10-03,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00110,P00057,D3259,2026-10-16,Completed,completed ,Patient 00057,Delhi,39.0,True,True,,,False,unknown_doctor,False
+A00111,P03324,D4458,2026-10-05,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00112,P04662,D1510,2026-10-04,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00113,P03117,D5627,2026-10-10,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00114,P05240,D2526,2026-10-12,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00115,P03129,D0135,2026-10-17,Completed,Completed,,,,,False,Doctor 0135,General Medicine,True,unknown_patient,False
+A00116,P03380,D2541,2026-10-20,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00117,P04130,D5389,2026-10-12,Cancelled,cancelled ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00118,P01820,D5837,2026-10-02,Cancelled,cancelled ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00119,P03595,D3864,2026-10-04,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00120,P00661,D5069,2026-10-12,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00121,P06002,D0063,2026-10-17,Completed,Completed,,,,,False,Doctor 0063,Pediatrics,True,unknown_patient,False
+A00122,P04968,D1257,2026-10-09,Completed,completed ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00123,P01969,D4092,2026-10-12,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00124,P03323,D4547,2026-10-18,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00125,P03134,D5910,2026-10-05,Completed,COMPLETE,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00126,P02931,D4628,2026-10-11,Cancelled,cancelled ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00127,P05054,D4287,2026-10-11,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00128,P01487,D5724,2026-10-17,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00129,P03497,D5496,2026-10-18,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00130,P00020,D1080,2026-10-20,Cancelled,Cancelled,Patient 00020,Gurugram,40.0,True,True,,,False,unknown_doctor,False
+A00131,P00655,D0245,2026-10-14,Completed,Completed,,,,,False,Doctor 0245,General Medicine,True,unknown_patient,False
+A00132,P04302,D4653,2026-10-14,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00133,P06055,D1999,2026-10-06,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00134,P03684,D3489,2026-10-12,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00135,P01375,D5540,2026-10-01,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00136,P05202,D1398,2026-10-15,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00137,P02264,D0068,2026-10-09,Cancelled,Cancelled,,,,,False,Doctor 0068,Pediatrics,True,unknown_patient,False
+A00138,P02954,D1905,2026-10-13,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00139,P02724,D2153,2026-10-17,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00140,P02329,D1478,2026-10-09,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00141,P04149,D4652,2026-10-19,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00142,P05412,D4360,2026-10-12,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00143,P04495,D5205,2026-10-03,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00144,P03755,D0548,2026-10-19,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00145,P02406,D4566,2026-10-14,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00146,P00939,D3390,2026-10-13,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00147,P03031,D5618,2026-10-09,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00148,P01448,D5935,2026-10-03,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00149,P01555,D1633,2026-10-15,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00150,P00006,D2593,2026-10-06,Completed,Completed,Patient 00006,Faridabad,28.0,True,True,,,False,unknown_doctor,False
+A00151,P01768,D6083,2026-10-12,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00152,P06026,D0699,2026-10-03,Completed,COMPLETE,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00153,P00313,D0605,2026-10-01,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00154,P05154,D0384,2026-10-12,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00155,P01369,D1890,2026-10-18,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00156,P00654,D3605,2026-10-17,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00157,P04446,D2025,2026-10-17,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00158,P02366,D1037,2026-10-10,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00159,P04667,D0831,2026-10-09,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00160,P05950,D4513,2026-10-04,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00161,P04599,D5598,2026-10-01,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00162,P02601,D1559,2026-10-06,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00163,P00345,D2584,2026-10-11,Completed,COMPLETE,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00164,P02103,D4694,2026-10-13,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00165,P03312,D6160,2026-10-01,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00166,P00755,D1249,2026-10-16,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00167,P05954,D5495,2026-10-07,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00168,P00478,D2953,2026-10-18,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00169,P00231,D5619,2026-10-16,Completed,Completed,Patient 00231,Rewari,44.0,True,True,,,False,unknown_doctor,False
+A00170,P05621,D5747,2026-10-04,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00171,P04736,D0518,2026-10-19,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00172,P02657,D0516,2026-10-04,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00173,P02602,D1193,2026-10-01,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00174,P04501,D4960,2026-10-16,Completed,COMPLETE,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00175,P05484,D2018,2026-10-05,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00176,P04087,D1673,2026-10-15,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00177,P01542,D1799,2026-10-08,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00178,P02368,D2686,2026-10-18,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00179,P04521,D5109,2026-10-09,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00180,P02344,D3332,2026-10-18,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00181,P05240,D5203,2026-10-09,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00182,P01968,D3372,2026-10-03,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00183,P00933,D5209,2026-10-16,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00184,P02427,D1138,2026-10-13,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00185,P05375,D5495,2026-10-04,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00186,P05753,D6081,2026-10-20,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00187,P03002,D4903,2026-10-06,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00188,P02156,D1320,2026-10-17,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00189,P00450,D6147,2026-10-08,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00190,P00160,D4700,2026-10-20,Completed,Completed,Patient 00160,Gurugram,35.0,True,True,,,False,unknown_doctor,False
+A00191,P04462,D1745,2026-10-15,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00192,P00397,D0607,2026-10-20,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00193,P04444,D1403,2026-10-06,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00194,P02751,D0531,2026-10-09,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00195,P05912,D0483,2026-10-03,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00196,P05601,D2778,2026-10-14,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00197,P03348,D4595,2026-10-04,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00198,P04422,D3506,2026-10-19,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00199,P01128,D3173,2026-10-02,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00200,P05616,D3722,2026-10-15,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00201,P04383,D1649,2026-10-16,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00202,P03777,D5839,2026-10-13,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00203,P01164,D3878,2026-10-06,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00204,P02716,D5119,2026-10-18,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00205,P03206,D2635,2026-10-04,Cancelled,cancelled ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00206,P06143,D4854,2026-10-06,Completed,completed ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00207,P03615,D1590,2026-10-02,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00208,P02267,D3778,2026-10-19,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00209,P02406,D2248,2026-10-13,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00210,P05809,D3760,2026-10-20,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00211,P03785,D1018,2026-10-15,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00212,P01167,D2885,2026-10-04,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00213,P05178,D5953,2026-10-01,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00214,P02966,D4709,2026-10-19,Cancelled,cancelled ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00215,P03886,D3082,2026-10-03,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00216,P02803,D1198,2026-10-17,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00217,P06194,D1914,2026-10-20,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00218,P02933,D4661,2026-10-09,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00219,P02667,D4030,2026-10-16,Cancelled,cancelled ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00220,P00168,D2136,2026-10-03,Cancelled,Cancelled,Patient 00168,Gurugram,46.0,True,True,,,False,unknown_doctor,False
+A00221,P01127,D1726,2026-10-16,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00222,P00456,D2456,2026-10-03,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00223,P00981,D0204,2026-10-08,Completed,Completed,,,,,False,Doctor 0204,Dermatology,True,unknown_patient,False
+A00224,P00059,D4987,2026-10-02,Completed,Completed,Patient 00059,Rewari,50.0,True,True,,,False,unknown_doctor,False
+A00225,P06170,D5763,2026-10-13,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00226,P00877,D6182,2026-10-20,Completed,completed ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00227,P05476,D0960,2026-10-02,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00228,P01050,D5952,2026-10-02,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00229,P05815,D5576,2026-10-13,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00230,P04415,D6141,2026-10-10,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00231,P01358,D6086,2026-10-13,Cancelled,cancelled ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00232,P00619,D4303,2026-10-01,Completed,completed ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00233,P05328,D1491,2026-10-16,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00234,P00099,D0484,2026-10-20,Completed,Completed,Patient 00099,Rewari,43.0,True,True,,,False,unknown_doctor,False
+A00235,P03023,D1537,2026-10-14,Completed,COMPLETE,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00236,P00961,D5106,2026-10-06,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00237,P01150,D4450,2026-10-06,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00238,P02769,D3916,2026-10-05,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00239,P02805,D6106,2026-10-09,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00240,P02347,D1173,2026-10-16,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00241,P02014,D1834,2026-10-08,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00242,P03802,D3885,2026-10-09,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00243,P05212,D4992,2026-10-14,Completed,COMPLETE,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00244,P04374,D3147,2026-10-12,Completed,completed ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00245,P05179,D1302,2026-10-01,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00246,P01460,D0275,2026-10-03,Completed,Completed,,,,,False,Doctor 0275,General Medicine,True,unknown_patient,False
+A00247,P04684,D5877,2026-10-20,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00248,P01325,D3976,2026-10-17,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00249,P00069,D2695,2026-10-18,Cancelled,Cancelled,Patient 00069,Delhi,38.0,True,True,,,False,unknown_doctor,False
+A00250,P02062,D1920,2026-10-13,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00251,P01361,D2827,2026-10-12,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00252,P04340,D2620,2026-10-05,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00253,P00072,D3557,2026-10-11,Completed,Completed,Patient 00072,Gurugram,42.0,True,True,,,False,unknown_doctor,False
+A00254,P01150,D5639,2026-10-07,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00255,P05445,D2810,2026-10-06,Completed,completed ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00256,P04242,D4386,2026-10-17,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00257,P01963,D0179,2026-10-07,Completed,Completed,,,,,False,Doctor 0179,Dermatology,True,unknown_patient,False
+A00258,P00564,D4258,2026-10-11,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00259,P02682,D4415,2026-10-13,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00260,P05830,D2261,2026-10-01,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00261,P03258,D4610,2026-10-11,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00262,P05007,D5158,2026-10-02,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00263,P03801,D1353,2026-10-18,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00264,P05854,D3921,2026-10-13,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00265,P00594,D2923,2026-10-18,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00266,P06014,D2938,2026-10-03,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00267,P00980,D5034,2026-10-20,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00268,P03771,D4219,2026-10-06,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00269,P02527,D1214,2026-10-19,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00270,P05356,D3413,2026-10-06,Completed,completed ,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00271,P01048,D1423,2026-10-01,Completed,COMPLETE,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00272,P05882,D0852,2026-10-01,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00273,P02678,D0336,2026-10-13,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00274,P03298,D5554,2026-10-01,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00275,P00705,D5022,2026-10-12,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00276,P03200,D0608,2026-10-13,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00277,P02376,D2022,2026-10-07,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00278,P05109,D1889,2026-10-20,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00279,P05376,D0021,2026-10-19,Completed,Completed,,,,,False,Doctor 0021,Cardiology,True,unknown_patient,False
+A00280,P04374,D4701,2026-10-12,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00281,P03294,D5204,2026-10-12,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00282,P01907,D2316,2026-10-13,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00283,P00537,D5407,2026-10-18,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00284,P02085,D2043,2026-10-16,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00285,P01892,D1592,2026-10-09,No-show,No-show,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00286,P00867,D0632,2026-10-18,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00287,P01278,D2179,2026-10-06,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00288,P03647,D1241,2026-10-06,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00289,P01673,D1013,2026-10-17,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00290,P01808,D4321,2026-10-08,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00291,P03067,D5040,2026-10-19,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00292,P03996,D1390,2026-10-14,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00293,P00192,D0079,2026-10-18,Completed,Completed,Patient 00192,Gurugram,33.0,True,True,Doctor 0079,Dermatology,True,clean,True
+A00294,P00601,D1807,2026-10-11,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00295,P01119,D0017,2026-10-04,Completed,Completed,,,,,False,Doctor 0017,Orthopedics,True,unknown_patient,False
+A00296,P05242,D4979,2026-10-16,Completed,COMPLETE,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00297,P02008,D3011,2026-10-07,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00298,P01272,D4624,2026-10-14,Cancelled,Cancelled,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00299,P02844,D6194,2026-10-10,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False
+A00300,P04620,D3118,2026-10-16,Completed,Completed,,,,,False,,,False,unknown_patient|unknown_doctor,False

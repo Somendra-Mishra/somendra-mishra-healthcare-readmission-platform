@@ -1,0 +1,227 @@
+[
+  {
+    "session": 1,
+    "topic": "Course intro, data science workflow, AI-ready data",
+    "evidence": "README.md; docs/Capstone_Report.docx; src/config.py"
+  },
+  {
+    "session": 2,
+    "topic": "Data acquisition, structured formats, CSV/Excel loading",
+    "evidence": "src/acquire.py; data/raw/*; src/ingest_external.py"
+  },
+  {
+    "session": 3,
+    "topic": "Databases, SQL, SQLite/SQLAlchemy",
+    "evidence": "src/generate_data.py (_write_sqlite); src/acquire.py (load_sql_table/query)"
+  },
+  {
+    "session": 4,
+    "topic": "APIs, JSON, web scraping, chunking",
+    "evidence": "src/acquire.py (load_json_nested/load_api/load_web_table/chunked); src/mock_api.py"
+  },
+  {
+    "session": 5,
+    "topic": "Pandas inspection: head/info/describe/value_counts",
+    "evidence": "src/inspect.py; reports/inspection_*.json"
+  },
+  {
+    "session": 6,
+    "topic": "Missing data, duplicates, type conversion, strings",
+    "evidence": "src/clean.py; reports/cleaning_log.json"
+  },
+  {
+    "session": 7,
+    "topic": "Data quality dimensions, validation rules, schema",
+    "evidence": "src/validate.py; reports/validation_report.json"
+  },
+  {
+    "session": 8,
+    "topic": "Business-rule validation, cross-field checks, integrity",
+    "evidence": "src/validate.py; src/medallion.py"
+  },
+  {
+    "session": 9,
+    "topic": "Data integration, joins, merging, concatenation",
+    "evidence": "src/medallion.py; src/features.py (lab/note aggregation)"
+  },
+  {
+    "session": 10,
+    "topic": "Outliers: IQR, Z-score, treatment",
+    "evidence": "src/outliers.py; reports/outlier_analysis.json"
+  },
+  {
+    "session": 11,
+    "topic": "Data lineage, provenance, reproducibility",
+    "evidence": "src/config.py (SEED); data/raw/metadata.json; reports/reproducibility_manifest.json"
+  },
+  {
+    "session": 12,
+    "topic": "Semi/unstructured data, JSON normalisation, scraping",
+    "evidence": "src/acquire.py; data/raw/patients_nested.json; data/raw/hospital_directory.html"
+  },
+  {
+    "session": 13,
+    "topic": "EDA purpose, descriptive stats, distributions",
+    "evidence": "src/eda.py; reports/eda_summary.json"
+  },
+  {
+    "session": 14,
+    "topic": "Univariate/bivariate/multivariate EDA, correlation",
+    "evidence": "src/eda.py; reports/figures/08_correlation_heatmap.png"
+  },
+  {
+    "session": 15,
+    "topic": "Visualization principles, chart choice, storytelling",
+    "evidence": "src/viz.py; reports/figures/*.png"
+  },
+  {
+    "session": 16,
+    "topic": "Matplotlib fundamentals, customization, export",
+    "evidence": "src/viz.py; src/eda.py; src/timeseries.py"
+  },
+  {
+    "session": 17,
+    "topic": "Seaborn statistical visualisation",
+    "evidence": "src/viz.py (heatmap/kdeplot/boxplot); src/eda.py"
+  },
+  {
+    "session": 18,
+    "topic": "Time series basics, trend/seasonality, rolling",
+    "evidence": "src/timeseries.py; reports/figures/12_monthly_trend.png"
+  },
+  {
+    "session": 19,
+    "topic": "Lag features, decomposition, stationarity/ADF",
+    "evidence": "src/timeseries.py; reports/timeseries_summary.json"
+  },
+  {
+    "session": 20,
+    "topic": "Advanced time series operations/resampling",
+    "evidence": "src/timeseries.py (monthly aggregation, rolling, lags)"
+  },
+  {
+    "session": 21,
+    "topic": "Ethical visualisation, misleading charts, bias",
+    "evidence": "src/ethics.py; model_card.md; report ethics section"
+  },
+  {
+    "session": 22,
+    "topic": "Interactive visualisation / Plotly",
+    "evidence": "src/dashboard.py; reports/dashboard.html"
+  },
+  {
+    "session": 23,
+    "topic": "Dashboard design principles, KPI layout",
+    "evidence": "src/dashboard.py (3-page dashboard)"
+  },
+  {
+    "session": 24,
+    "topic": "Data storytelling, narrative, recommendations",
+    "evidence": "reports/insights.md (generated); docs/Capstone_Report.docx"
+  },
+  {
+    "session": 25,
+    "topic": "Feature engineering intro, leakage, feature types",
+    "evidence": "src/features.py; src/ethics.py; tests/test_features.py"
+  },
+  {
+    "session": 26,
+    "topic": "Categorical encoding: one-hot/label/ordinal",
+    "evidence": "src/features.py; src/pipelines.py (OneHotEncoder)"
+  },
+  {
+    "session": 27,
+    "topic": "Scaling/normalisation: standard/minmax/robust",
+    "evidence": "src/pipelines.py (StandardScaler in ColumnTransformer)"
+  },
+  {
+    "session": 28,
+    "topic": "Transformation: log, power, Box-Cox/Yeo-Johnson",
+    "evidence": "src/outliers.py treatment plan; src/features.py numeric handling"
+  },
+  {
+    "session": 29,
+    "topic": "Outlier treatment for features, capping/winsorise",
+    "evidence": "src/outliers.py; reports/outlier_treatment_plan.csv"
+  },
+  {
+    "session": 30,
+    "topic": "Datetime and lag/rolling features",
+    "evidence": "src/features.py (temporal+utilisation); src/timeseries.py"
+  },
+  {
+    "session": 31,
+    "topic": "Text features: cleaning, TF-IDF, keyword flags",
+    "evidence": "src/text_features.py; src/features.py"
+  },
+  {
+    "session": 32,
+    "topic": "Class imbalance: class weights, over/SMOTE",
+    "evidence": "src/imbalance.py; reports/imbalance_analysis.json"
+  },
+  {
+    "session": 33,
+    "topic": "End-to-end feature pipeline, leakage prevention",
+    "evidence": "src/features.py; src/pipelines.py; tests/test_features.py"
+  },
+  {
+    "session": 34,
+    "topic": "PCA and dimensionality reduction intro",
+    "evidence": "src/reduction.py; reports/reduction_summary.json"
+  },
+  {
+    "session": 35,
+    "topic": "Feature selection: filter/wrapper/embedded",
+    "evidence": "src/selection.py; reports/feature_selection.json"
+  },
+  {
+    "session": 36,
+    "topic": "Pipelines and ColumnTransformer",
+    "evidence": "src/pipelines.py; src/train.py"
+  },
+  {
+    "session": 37,
+    "topic": "Model evaluation and serialisation",
+    "evidence": "src/train.py; src/serialize.py; models/*.joblib"
+  },
+  {
+    "session": 38,
+    "topic": "Cross-validation and tuning",
+    "evidence": "src/train.py (GroupKFold CV, threshold tuning)"
+  },
+  {
+    "session": 39,
+    "topic": "End-to-end ML workflow",
+    "evidence": "scripts/run_pipeline.py; src/train.py"
+  },
+  {
+    "session": 40,
+    "topic": "Regularisation / model complexity control",
+    "evidence": "src/pipelines.py (LogReg C, RF depth, GB params)"
+  },
+  {
+    "session": 41,
+    "topic": "Unsupervised / clustering / profiling perspective",
+    "evidence": "src/reduction.py (PCA/t-SNE); reports/profiling_report.html"
+  },
+  {
+    "session": 42,
+    "topic": "Model persistence and deployment readiness",
+    "evidence": "src/serialize.py; models/model_metadata.json; model_card.md"
+  },
+  {
+    "session": 43,
+    "topic": "Scalability / efficient processing",
+    "evidence": "src/acquire.py (chunked CSV); scripts/run_pipeline.py modular stages"
+  },
+  {
+    "session": 44,
+    "topic": "Capstone integration/review",
+    "evidence": "README.md; docs/Capstone_Report.docx; notebooks/"
+  },
+  {
+    "session": 45,
+    "topic": "Final presentation, ethics, impact",
+    "evidence": "docs/Capstone_Report.docx; models/model_card.md; reports/dashboard.html"
+  }
+]

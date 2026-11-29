@@ -1,0 +1,400 @@
+{
+  "data": {
+    "audit": {
+      "workbook": "CAPSTONE_DATA_PROJECT_2601060088.xlsx",
+      "sheet_count": 11,
+      "sheets": {
+        "Bronze_Patients": {
+          "rows": 300,
+          "columns": [
+            "patient_id",
+            "patient_name",
+            "age",
+            "city"
+          ],
+          "missing_cells": 0
+        },
+        "Bronze_Doctors": {
+          "rows": 300,
+          "columns": [
+            "doctor_id",
+            "doctor_name",
+            "specialization"
+          ],
+          "missing_cells": 0
+        },
+        "Bronze_Appointments": {
+          "rows": 299,
+          "columns": [
+            "appointment_id",
+            "patient_id",
+            "doctor_id",
+            "appointment_date",
+            "status"
+          ],
+          "missing_cells": 1
+        },
+        "Bronze_Billing": {
+          "rows": 300,
+          "columns": [
+            "bill_id",
+            "appointment_id",
+            "amount",
+            "payment_status"
+          ],
+          "missing_cells": 0
+        },
+        "Silver_Appointments": {
+          "rows": 1,
+          "columns": [
+            "appointment_id",
+            "patient_id",
+            "doctor_id",
+            "appointment_date",
+            "status",
+            "specialization",
+            "city"
+          ],
+          "missing_cells": 0
+        },
+        "Silver_Billing": {
+          "rows": 1,
+          "columns": [
+            "bill_id",
+            "appointment_id",
+            "amount",
+            "payment_status"
+          ],
+          "missing_cells": 0
+        },
+        "Gold_Summary": {
+          "rows": 1,
+          "columns": [
+            "total_appointments",
+            "completed",
+            "cancelled",
+            "no_shows",
+            "completion_rate_pct"
+          ],
+          "missing_cells": 0
+        },
+        "Gold_Daily": {
+          "rows": 1,
+          "columns": [
+            "appointment_date",
+            "appointments",
+            "completed"
+          ],
+          "missing_cells": 0
+        },
+        "Gold_Specialization": {
+          "rows": 1,
+          "columns": [
+            "specialization",
+            "appointments",
+            "completed"
+          ],
+          "missing_cells": 0
+        },
+        "Gold_Billing": {
+          "rows": 1,
+          "columns": [
+            "payment_status",
+            "bills",
+            "amount"
+          ],
+          "missing_cells": 0
+        },
+        "Tableau_Ready": {
+          "rows": 298,
+          "columns": [
+            "appointment_id",
+            "patient_id",
+            "patient_name",
+            "city",
+            "doctor_id",
+            "doctor_name",
+            "specialization",
+            "appointment_date",
+            "status",
+            "data_quality"
+          ],
+          "missing_cells": 1126
+        }
+      },
+      "masters": {
+        "patients": 300,
+        "doctors": 300,
+        "unique_patient_ids": 300,
+        "unique_doctor_ids": 300
+      },
+      "appointments": {
+        "rows": 299,
+        "unique_ids": 299,
+        "duplicate_ids": 0,
+        "date_min": "2026-10-01",
+        "date_max": "2026-10-20",
+        "unique_dates": 20,
+        "status_variants": {
+          "Completed": 189,
+          "Cancelled": 46,
+          "No-show": 23,
+          "completed": 18,
+          "cancelled": 11,
+          "COMPLETE": 11,
+          "": 1
+        },
+        "blank_status": 1
+      },
+      "referential_integrity": {
+        "appointments_with_unknown_patient": 281,
+        "appointments_with_unknown_doctor": 283,
+        "appointments_fully_matched": 1,
+        "pct_unknown_patient": 93.98,
+        "pct_unknown_doctor": 94.65,
+        "orphan_bills": 1,
+        "appointments_without_billing": 0
+      },
+      "billing": {
+        "rows": 300,
+        "payment_variants": {
+          "Pending": 75,
+          "paid": 75,
+          "PENDING": 75,
+          "Paid": 75
+        },
+        "currency_formatted_rows": 17,
+        "distinct_amount_strings": 9
+      },
+      "provided_layers": {
+        "silver_appointments_rows": 1,
+        "silver_billing_rows": 1,
+        "gold_summary_rows": 1,
+        "gold_daily_rows": 1,
+        "gold_specialization_rows": 1,
+        "gold_billing_rows": 1,
+        "tableau_ready_rows": 298
+      },
+      "naive_join": {
+        "input_appointments": 299,
+        "rows_after_inner_join": 1,
+        "rows_lost": 298,
+        "retention_pct": 0.33
+      },
+      "verdict": "The provided Silver/Gold layers silently collapsed 298 of 299 appointments because appointment IDs reference patients and doctors that do not exist in the master tables. The extract is valuable as a data-quality case study but cannot support modelling on its own."
+    },
+    "medallion": {
+      "silver_rows": {
+        "patients": 300,
+        "doctors": 300,
+        "appointments": 299,
+        "billing": 300
+      },
+      "gold_rows": {
+        "summary": 1,
+        "daily": 1,
+        "specialization": 1,
+        "billing": 2,
+        "data_quality": 5
+      },
+      "comparison": {
+        "provided_gold_summary": {
+          "total_appointments": "1",
+          "completed": "1",
+          "cancelled": "0",
+          "no_shows": "0",
+          "completion_rate_pct": "100"
+        },
+        "rebuilt_gold_summary": {
+          "total_appointments": 1.0,
+          "completed": 1.0,
+          "cancelled": 0.0,
+          "no_shows": 0.0,
+          "completion_rate_pct": 100.0
+        },
+        "note": "The provided Gold summary describes 1 appointment because the naive inner join dropped 298 rows. The rebuilt Gold reports only fully matched rows and separately accounts for every quarantined row."
+      }
+    },
+    "meta": {
+      "dataset": "Meridian General Hospital synthetic inpatient EHR",
+      "version": "v1_raw",
+      "generated_at": "2026-11-29T14:35:39",
+      "seed": 42,
+      "synthetic": true,
+      "real_data_used": false,
+      "source_workbook": "CAPSTONE_DATA_PROJECT_2601060088.xlsx",
+      "patients_from_workbook": 300,
+      "patients_synthetic": 1200,
+      "rows": {
+        "patients": 1530,
+        "encounters": 15461,
+        "labs": 69464,
+        "clinical_notes": 5435,
+        "monthly_operations": 36
+      },
+      "target": "readmitted_30d",
+      "readmission_rate": 0.1307,
+      "leakage_columns": [
+        "readmission_diagnosis",
+        "post_discharge_call_completed",
+        "case_manager_assigned_after_readmission"
+      ],
+      "injected_defects": [
+        {
+          "table": "patients",
+          "column": "bmi",
+          "rows_affected": 90,
+          "description": "Missing BMI (6%)"
+        },
+        {
+          "table": "patients",
+          "column": "bmi",
+          "rows_affected": 15,
+          "description": "BMI stored as text 'N/A' (1%)"
+        },
+        {
+          "table": "patients",
+          "column": "social_support_score",
+          "rows_affected": 150,
+          "description": "Missing social support score (10%)"
+        },
+        {
+          "table": "patients",
+          "column": "gender",
+          "rows_affected": 120,
+          "description": "Gender casing/abbreviation variants (8%)"
+        },
+        {
+          "table": "patients",
+          "column": "city",
+          "rows_affected": 75,
+          "description": "City in upper case (5%)"
+        },
+        {
+          "table": "patients",
+          "column": "distance_to_hospital_km",
+          "rows_affected": 3,
+          "description": "Impossible distance 9999 km (3 rows)"
+        },
+        {
+          "table": "patients",
+          "column": "birth_date",
+          "rows_affected": 5,
+          "description": "Future birth date (5 rows)"
+        },
+        {
+          "table": "patients",
+          "column": "all",
+          "rows_affected": 30,
+          "description": "Duplicate patient rows (2%)"
+        },
+        {
+          "table": "encounters",
+          "column": "discharge_disposition",
+          "rows_affected": 463,
+          "description": "Missing discharge disposition (3%)"
+        },
+        {
+          "table": "encounters",
+          "column": "length_of_stay_days",
+          "rows_affected": 154,
+          "description": "Zero/negative length of stay (1%)"
+        },
+        {
+          "table": "encounters",
+          "column": "admission_date",
+          "rows_affected": 154,
+          "description": "Discharge date before admission date (1%)"
+        },
+        {
+          "table": "encounters",
+          "column": "admission_date",
+          "rows_affected": 1546,
+          "description": "Mixed date format DD/MM/YYYY (10%)"
+        },
+        {
+          "table": "encounters",
+          "column": "department",
+          "rows_affected": 773,
+          "description": "Department in upper case (5%)"
+        },
+        {
+          "table": "encounters",
+          "column": "days_to_followup",
+          "rows_affected": 309,
+          "description": "Follow-up delay of 90 days (2%)"
+        },
+        {
+          "table": "labs",
+          "column": "value",
+          "rows_affected": 1389,
+          "description": "Impossible lab values (2%)"
+        },
+        {
+          "table": "labs",
+          "column": "unit",
+          "rows_affected": 3473,
+          "description": "Inconsistent unit casing (5%)"
+        },
+        {
+          "table": "notes",
+          "column": "note_text",
+          "rows_affected": 107,
+          "description": "Empty clinical note (2%)"
+        },
+        {
+          "table": "notes",
+          "column": "all",
+          "rows_affected": 54,
+          "description": "Duplicate note rows (1%)"
+        }
+      ],
+      "formats": [
+        "csv",
+        "xlsx",
+        "json",
+        "sqlite",
+        "html"
+      ]
+    },
+    "validation": {
+      "total_rules": 33,
+      "by_severity": {
+        "error": {
+          "passed": 25,
+          "failed": 0
+        },
+        "warning": {
+          "passed": 8,
+          "failed": 0
+        }
+      },
+      "error_failures": 0,
+      "warning_failures": 0,
+      "overall_status": "PASS"
+    },
+    "outliers": 10
+  },
+  "features": {
+    "rows": 12088,
+    "features": 51
+  },
+  "train": {
+    "best": "logistic_regression"
+  },
+  "analysis": {
+    "eda": {
+      "n": 13587,
+      "not_readmitted": 11815,
+      "readmitted": 1772,
+      "readmission_rate_pct": 13.04,
+      "imbalance_ratio": 6.67
+    },
+    "timeseries_months": 36,
+    "dashboard": "C:\\Users\\somen\\OneDrive\\Documents\\Default Project\\meridian-readmission-platform\\reports\\dashboard.html"
+  },
+  "report": {
+    "docx": "C:\\Users\\somen\\OneDrive\\Documents\\Default Project\\meridian-readmission-platform\\docs\\Capstone_Report.docx",
+    "pdf": "C:\\Users\\somen\\OneDrive\\Documents\\Default Project\\meridian-readmission-platform\\docs\\Capstone_Report.pdf"
+  }
+}

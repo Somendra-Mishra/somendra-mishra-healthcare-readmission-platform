@@ -1,0 +1,21 @@
+dimension,segment,encounters,readmissions,rate_pct
+age_band,18–39,4358,583.0,13.38
+age_band,40–59,4016,497.0,12.38
+age_band,60–74,3143,422.0,13.43
+age_band,75+,2070,270.0,13.04
+gender,Female,6840,878.0,12.84
+gender,Male,6455,859.0,13.31
+gender,Other,292,35.0,11.99
+insurance_type,Charity,660,104.0,15.76
+insurance_type,Private,6202,865.0,13.95
+insurance_type,Public,4694,561.0,11.95
+insurance_type,Self-pay,2031,242.0,11.92
+department,Cardiology,2671,392.0,14.68
+department,General Medicine,3117,341.0,10.94
+department,Neurology,1444,196.0,13.57
+department,Oncology,2099,308.0,14.67
+department,Orthopedics,2319,279.0,12.03
+department,Pulmonology,1937,256.0,13.22
+admission_type,Elective,4759,558.0,11.73
+admission_type,Emergency,6059,911.0,15.04
+admission_type,Urgent,2769,303.0,10.94

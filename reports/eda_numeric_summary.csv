@@ -1,0 +1,14 @@
+feature,mean_not_readmitted,mean_readmitted,median_not_readmitted,median_readmitted,difference
+days_since_last_discharge,230.003,113.031,103.0,66.0,-116.972
+prior_admissions_12m,2.072,3.46,2.0,3.0,1.389
+distance_to_hospital_km,11.256,11.932,7.8,7.9,0.676
+comorbidity_count,2.179,2.799,2.0,3.0,0.62
+length_of_stay_days,5.459,6.059,5.0,5.0,0.6
+prior_mean_los,4.84,5.35,5.0,5.33,0.509
+num_medications,8.913,9.357,9.0,9.0,0.444
+social_support_score,5.487,5.089,5.0,5.0,-0.398
+days_to_followup,16.554,16.843,17.0,17.0,0.289
+bmi,27.132,27.398,27.1,27.1,0.265
+icu_days,0.275,0.432,0.0,0.0,0.157
+age,51.464,51.594,52.0,53.0,0.13
+num_procedures,2.989,3.049,3.0,3.0,0.06

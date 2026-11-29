@@ -1,0 +1,158 @@
+{
+  "method_comparison": [
+    {
+      "column": "age",
+      "iqr": 0,
+      "zscore": 0,
+      "modified_zscore": 0,
+      "table": "patients"
+    },
+    {
+      "column": "bmi",
+      "iqr": 9,
+      "zscore": 3,
+      "modified_zscore": 1,
+      "table": "patients"
+    },
+    {
+      "column": "distance_to_hospital_km",
+      "iqr": 101,
+      "zscore": 32,
+      "modified_zscore": 100,
+      "table": "patients"
+    },
+    {
+      "column": "social_support_score",
+      "iqr": 0,
+      "zscore": 0,
+      "modified_zscore": 0,
+      "table": "patients"
+    },
+    {
+      "column": "comorbidity_count",
+      "iqr": 12,
+      "zscore": 12,
+      "modified_zscore": 4,
+      "table": "patients"
+    },
+    {
+      "column": "length_of_stay_days",
+      "iqr": 380,
+      "zscore": 226,
+      "modified_zscore": 226,
+      "table": "encounters"
+    },
+    {
+      "column": "icu_days",
+      "iqr": 2895,
+      "zscore": 674,
+      "modified_zscore": 0,
+      "table": "encounters"
+    },
+    {
+      "column": "num_procedures",
+      "iqr": 0,
+      "zscore": 0,
+      "modified_zscore": 0,
+      "table": "encounters"
+    },
+    {
+      "column": "num_medications",
+      "iqr": 133,
+      "zscore": 22,
+      "modified_zscore": 22,
+      "table": "encounters"
+    },
+    {
+      "column": "prior_mean_los",
+      "iqr": 1931,
+      "zscore": 103,
+      "modified_zscore": 262,
+      "table": "encounters"
+    }
+  ],
+  "treatment_plan": [
+    {
+      "column": "age",
+      "skewness": 0.01,
+      "outlier_pct_iqr": 0.0,
+      "recommended_treatment": "leave",
+      "table": "patients"
+    },
+    {
+      "column": "bmi",
+      "skewness": 0.034,
+      "outlier_pct_iqr": 0.6,
+      "recommended_treatment": "leave",
+      "table": "patients"
+    },
+    {
+      "column": "distance_to_hospital_km",
+      "skewness": 3.134,
+      "outlier_pct_iqr": 6.73,
+      "recommended_treatment": "log1p then cap",
+      "table": "patients"
+    },
+    {
+      "column": "social_support_score",
+      "skewness": 0.156,
+      "outlier_pct_iqr": 0.0,
+      "recommended_treatment": "leave",
+      "table": "patients"
+    },
+    {
+      "column": "comorbidity_count",
+      "skewness": 0.703,
+      "outlier_pct_iqr": 0.8,
+      "recommended_treatment": "leave",
+      "table": "patients"
+    },
+    {
+      "column": "length_of_stay_days",
+      "skewness": 2.615,
+      "outlier_pct_iqr": 2.48,
+      "recommended_treatment": "log1p then cap",
+      "table": "encounters"
+    },
+    {
+      "column": "icu_days",
+      "skewness": 2.472,
+      "outlier_pct_iqr": 18.89,
+      "recommended_treatment": "log1p then cap",
+      "table": "encounters"
+    },
+    {
+      "column": "num_procedures",
+      "skewness": 0.115,
+      "outlier_pct_iqr": 0.0,
+      "recommended_treatment": "leave",
+      "table": "encounters"
+    },
+    {
+      "column": "num_medications",
+      "skewness": 0.059,
+      "outlier_pct_iqr": 0.87,
+      "recommended_treatment": "leave",
+      "table": "encounters"
+    },
+    {
+      "column": "prior_mean_los",
+      "skewness": 0.11,
+      "outlier_pct_iqr": 12.6,
+      "recommended_treatment": "cap at IQR bounds",
+      "table": "encounters"
+    }
+  ],
+  "lab_outliers": [
+    {
+      "column": "value",
+      "method": "iqr",
+      "n_outliers": 528,
+      "pct_outliers": 0.79,
+      "lower_bound": -169.89,
+      "upper_bound": 294.03,
+      "min_value": 0.12,
+      "max_value": 505.03
+    }
+  ]
+}

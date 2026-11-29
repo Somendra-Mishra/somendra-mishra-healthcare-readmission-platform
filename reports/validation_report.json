@@ -1,0 +1,350 @@
+{
+  "summary": {
+    "total_rules": 33,
+    "by_severity": {
+      "error": {
+        "passed": 25,
+        "failed": 0
+      },
+      "warning": {
+        "passed": 8,
+        "failed": 0
+      }
+    },
+    "error_failures": 0,
+    "warning_failures": 0,
+    "overall_status": "PASS"
+  },
+  "results": [
+    {
+      "rule": "patient_id_unique",
+      "table": "patients",
+      "column": "patient_id",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 1500,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "rule": "age_within_bounds",
+      "table": "patients",
+      "column": "age",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 1500,
+      "passed": true,
+      "detail": "expected [18, 110]"
+    },
+    {
+      "rule": "bmi_within_bounds",
+      "table": "patients",
+      "column": "bmi",
+      "severity": "warning",
+      "failed_rows": 0,
+      "total_rows": 1500,
+      "passed": true,
+      "detail": "expected [10, 60]"
+    },
+    {
+      "rule": "social_support_score_within_bounds",
+      "table": "patients",
+      "column": "social_support_score",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 1500,
+      "passed": true,
+      "detail": "expected [1, 10]"
+    },
+    {
+      "rule": "comorbidity_count_within_bounds",
+      "table": "patients",
+      "column": "comorbidity_count",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 1500,
+      "passed": true,
+      "detail": "expected [0, 15]"
+    },
+    {
+      "rule": "distance_to_hospital_km_within_bounds",
+      "table": "patients",
+      "column": "distance_to_hospital_km",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 1500,
+      "passed": true,
+      "detail": "expected [0, 150]"
+    },
+    {
+      "rule": "gender_allowed_values",
+      "table": "patients",
+      "column": "gender",
+      "severity": "warning",
+      "failed_rows": 0,
+      "total_rows": 1500,
+      "passed": true,
+      "detail": "allowed=['Female', 'Male', 'Other']"
+    },
+    {
+      "rule": "insurance_type_allowed_values",
+      "table": "patients",
+      "column": "insurance_type",
+      "severity": "warning",
+      "failed_rows": 0,
+      "total_rows": 1500,
+      "passed": true,
+      "detail": "allowed=['Private', 'Public', 'Self-pay', 'Charity']"
+    },
+    {
+      "rule": "city_allowed_values",
+      "table": "patients",
+      "column": "city",
+      "severity": "warning",
+      "failed_rows": 0,
+      "total_rows": 1500,
+      "passed": true,
+      "detail": "allowed=['Delhi', 'Gurugram', 'Faridabad', 'Rewari', 'Noida', 'Ghaziabad', 'Unknown']"
+    },
+    {
+      "rule": "birth_date_not_null",
+      "table": "patients",
+      "column": "birth_date",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 1500,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "rule": "birth_date_in_past",
+      "table": "patients",
+      "column": "birth_date",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 1500,
+      "passed": true,
+      "detail": "no future birth dates"
+    },
+    {
+      "rule": "encounter_id_unique",
+      "table": "encounters",
+      "column": "encounter_id",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 15328,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "rule": "length_of_stay_days_within_bounds",
+      "table": "encounters",
+      "column": "length_of_stay_days",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 15328,
+      "passed": true,
+      "detail": "expected [1, 60]"
+    },
+    {
+      "rule": "icu_days_within_bounds",
+      "table": "encounters",
+      "column": "icu_days",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 15328,
+      "passed": true,
+      "detail": "expected [0, 60]"
+    },
+    {
+      "rule": "num_medications_within_bounds",
+      "table": "encounters",
+      "column": "num_medications",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 15328,
+      "passed": true,
+      "detail": "expected [0, 40]"
+    },
+    {
+      "rule": "num_procedures_within_bounds",
+      "table": "encounters",
+      "column": "num_procedures",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 15328,
+      "passed": true,
+      "detail": "expected [0, 20]"
+    },
+    {
+      "rule": "department_allowed_values",
+      "table": "encounters",
+      "column": "department",
+      "severity": "warning",
+      "failed_rows": 0,
+      "total_rows": 15328,
+      "passed": true,
+      "detail": "allowed=['Cardiology', 'Oncology', 'Orthopedics', 'General Medicine', 'Pulmonology', 'Neurology']"
+    },
+    {
+      "rule": "admission_type_allowed_values",
+      "table": "encounters",
+      "column": "admission_type",
+      "severity": "warning",
+      "failed_rows": 0,
+      "total_rows": 15328,
+      "passed": true,
+      "detail": "allowed=['Emergency', 'Elective', 'Urgent']"
+    },
+    {
+      "rule": "discharge_disposition_allowed_values",
+      "table": "encounters",
+      "column": "discharge_disposition",
+      "severity": "warning",
+      "failed_rows": 0,
+      "total_rows": 15328,
+      "passed": true,
+      "detail": "allowed=['Home', 'Rehab', 'Nursing facility', 'Home with home care', 'Unknown']"
+    },
+    {
+      "rule": "icu_days_le_los",
+      "table": "encounters",
+      "column": "icu_days",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 15328,
+      "passed": true,
+      "detail": "ICU days cannot exceed length of stay"
+    },
+    {
+      "rule": "discharge_after_admission",
+      "table": "encounters",
+      "column": "discharge_date",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 15328,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "rule": "followup_days_only_when_scheduled",
+      "table": "encounters",
+      "column": "days_to_followup",
+      "severity": "warning",
+      "failed_rows": 0,
+      "total_rows": 15328,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "rule": "target_is_binary_or_missing",
+      "table": "encounters",
+      "column": "readmitted_30d",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 15328,
+      "passed": true,
+      "detail": "index encounters carry 0/1; readmission encounters carry NaN"
+    },
+    {
+      "rule": "encounter_patient_exists",
+      "table": "encounters",
+      "column": "patient_id",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 15328,
+      "passed": true,
+      "detail": "every encounter must reference a known patient"
+    },
+    {
+      "rule": "lab_encounter_exists",
+      "table": "labs",
+      "column": "encounter_id",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 67245,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "rule": "note_encounter_exists",
+      "table": "clinical_notes",
+      "column": "encounter_id",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 5231,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "rule": "lab_id_unique",
+      "table": "labs",
+      "column": "lab_id",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 67245,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "rule": "lab_value_positive",
+      "table": "labs",
+      "column": "value",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 67245,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "rule": "lab_test_known",
+      "table": "labs",
+      "column": "test_name",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 67245,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "rule": "note_id_unique",
+      "table": "clinical_notes",
+      "column": "note_id",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 5231,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "rule": "note_text_non_empty",
+      "table": "clinical_notes",
+      "column": "note_text",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 5231,
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "rule": "bed_occupancy_pct_within_bounds",
+      "table": "monthly_operations",
+      "column": "bed_occupancy_pct",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 36,
+      "passed": true,
+      "detail": "expected [0, 100]"
+    },
+    {
+      "rule": "readmissions_le_admissions",
+      "table": "monthly_operations",
+      "column": "",
+      "severity": "error",
+      "failed_rows": 0,
+      "total_rows": 36,
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

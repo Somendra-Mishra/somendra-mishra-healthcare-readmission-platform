@@ -1,0 +1,49 @@
+{
+  "profile": {
+    "n_total": 12088,
+    "n_negative": 10549,
+    "n_positive": 1539,
+    "positive_rate": 0.1273,
+    "imbalance_ratio": 6.85,
+    "majority_baseline_accuracy": 87.27,
+    "note": "A model that always predicts 'not readmitted' would score 87.3% accuracy while catching zero readmissions. Accuracy is therefore not a usable headline metric here; PR-AUC and recall at a fixed precision are."
+  },
+  "comparison": [
+    {
+      "threshold": 0.17,
+      "precision": 0.3036,
+      "recall": 0.5634,
+      "f1": 0.3945,
+      "roc_auc": 0.7533,
+      "pr_auc": 0.3342,
+      "strategy": "none",
+      "available": true,
+      "n_splits": 5,
+      "resampled": false
+    },
+    {
+      "threshold": 0.62,
+      "precision": 0.3251,
+      "recall": 0.4971,
+      "f1": 0.3931,
+      "roc_auc": 0.7497,
+      "pr_auc": 0.3326,
+      "strategy": "random_oversample",
+      "available": true,
+      "n_splits": 5,
+      "resampled": true
+    },
+    {
+      "threshold": 0.22,
+      "precision": 0.3239,
+      "recall": 0.4477,
+      "f1": 0.3759,
+      "roc_auc": 0.7388,
+      "pr_auc": 0.3204,
+      "strategy": "smote",
+      "available": true,
+      "n_splits": 5,
+      "resampled": true
+    }
+  ]
+}

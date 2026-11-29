@@ -1,0 +1,183 @@
+{
+  "workbook": "CAPSTONE_DATA_PROJECT_2601060088.xlsx",
+  "sheet_count": 11,
+  "sheets": {
+    "Bronze_Patients": {
+      "rows": 300,
+      "columns": [
+        "patient_id",
+        "patient_name",
+        "age",
+        "city"
+      ],
+      "missing_cells": 0
+    },
+    "Bronze_Doctors": {
+      "rows": 300,
+      "columns": [
+        "doctor_id",
+        "doctor_name",
+        "specialization"
+      ],
+      "missing_cells": 0
+    },
+    "Bronze_Appointments": {
+      "rows": 299,
+      "columns": [
+        "appointment_id",
+        "patient_id",
+        "doctor_id",
+        "appointment_date",
+        "status"
+      ],
+      "missing_cells": 1
+    },
+    "Bronze_Billing": {
+      "rows": 300,
+      "columns": [
+        "bill_id",
+        "appointment_id",
+        "amount",
+        "payment_status"
+      ],
+      "missing_cells": 0
+    },
+    "Silver_Appointments": {
+      "rows": 1,
+      "columns": [
+        "appointment_id",
+        "patient_id",
+        "doctor_id",
+        "appointment_date",
+        "status",
+        "specialization",
+        "city"
+      ],
+      "missing_cells": 0
+    },
+    "Silver_Billing": {
+      "rows": 1,
+      "columns": [
+        "bill_id",
+        "appointment_id",
+        "amount",
+        "payment_status"
+      ],
+      "missing_cells": 0
+    },
+    "Gold_Summary": {
+      "rows": 1,
+      "columns": [
+        "total_appointments",
+        "completed",
+        "cancelled",
+        "no_shows",
+        "completion_rate_pct"
+      ],
+      "missing_cells": 0
+    },
+    "Gold_Daily": {
+      "rows": 1,
+      "columns": [
+        "appointment_date",
+        "appointments",
+        "completed"
+      ],
+      "missing_cells": 0
+    },
+    "Gold_Specialization": {
+      "rows": 1,
+      "columns": [
+        "specialization",
+        "appointments",
+        "completed"
+      ],
+      "missing_cells": 0
+    },
+    "Gold_Billing": {
+      "rows": 1,
+      "columns": [
+        "payment_status",
+        "bills",
+        "amount"
+      ],
+      "missing_cells": 0
+    },
+    "Tableau_Ready": {
+      "rows": 298,
+      "columns": [
+        "appointment_id",
+        "patient_id",
+        "patient_name",
+        "city",
+        "doctor_id",
+        "doctor_name",
+        "specialization",
+        "appointment_date",
+        "status",
+        "data_quality"
+      ],
+      "missing_cells": 1126
+    }
+  },
+  "masters": {
+    "patients": 300,
+    "doctors": 300,
+    "unique_patient_ids": 300,
+    "unique_doctor_ids": 300
+  },
+  "appointments": {
+    "rows": 299,
+    "unique_ids": 299,
+    "duplicate_ids": 0,
+    "date_min": "2026-10-01",
+    "date_max": "2026-10-20",
+    "unique_dates": 20,
+    "status_variants": {
+      "Completed": 189,
+      "Cancelled": 46,
+      "No-show": 23,
+      "completed": 18,
+      "cancelled": 11,
+      "COMPLETE": 11,
+      "": 1
+    },
+    "blank_status": 1
+  },
+  "referential_integrity": {
+    "appointments_with_unknown_patient": 281,
+    "appointments_with_unknown_doctor": 283,
+    "appointments_fully_matched": 1,
+    "pct_unknown_patient": 93.98,
+    "pct_unknown_doctor": 94.65,
+    "orphan_bills": 1,
+    "appointments_without_billing": 0
+  },
+  "billing": {
+    "rows": 300,
+    "payment_variants": {
+      "Pending": 75,
+      "paid": 75,
+      "PENDING": 75,
+      "Paid": 75
+    },
+    "currency_formatted_rows": 17,
+    "distinct_amount_strings": 9
+  },
+  "provided_layers": {
+    "silver_appointments_rows": 1,
+    "silver_billing_rows": 1,
+    "gold_summary_rows": 1,
+    "gold_daily_rows": 1,
+    "gold_specialization_rows": 1,
+    "gold_billing_rows": 1,
+    "tableau_ready_rows": 298
+  },
+  "naive_join": {
+    "input_appointments": 299,
+    "rows_after_inner_join": 1,
+    "rows_lost": 298,
+    "retention_pct": 0.33
+  },
+  "verdict": "The provided Silver/Gold layers silently collapsed 298 of 299 appointments because appointment IDs reference patients and doctors that do not exist in the master tables. The extract is valuable as a data-quality case study but cannot support modelling on its own."
+}

@@ -1,0 +1,584 @@
+{
+  "n_features_in": 100,
+  "methods": {
+    "variance_threshold": {
+      "method": "variance_threshold",
+      "threshold": 0.0,
+      "n_in": 100,
+      "n_out": 97,
+      "dropped": [
+        "fall_risk_flag",
+        "lab_test_count_missing",
+        "lab_test_variety_missing"
+      ]
+    },
+    "correlation_filter": {
+      "method": "correlation_filter",
+      "threshold": 0.9,
+      "n_in": 100,
+      "n_out": 71,
+      "dropped": [
+        "icu_flag",
+        "lab_creatinine_mean",
+        "lab_creatinine_mean_missing",
+        "lab_creatinine_min",
+        "lab_creatinine_min_missing",
+        "lab_glucose_mean",
+        "lab_glucose_mean_missing",
+        "lab_glucose_min",
+        "lab_glucose_min_missing",
+        "lab_hba1c_mean",
+        "lab_hba1c_mean_missing",
+        "lab_hba1c_min",
+        "lab_hba1c_min_missing",
+        "lab_hemoglobin_mean",
+        "lab_hemoglobin_mean_missing",
+        "lab_hemoglobin_min",
+        "lab_hemoglobin_min_missing",
+        "lab_potassium_mean",
+        "lab_potassium_mean_missing",
+        "lab_potassium_min",
+        "lab_potassium_min_missing",
+        "lab_sodium_mean",
+        "lab_sodium_mean_missing",
+        "lab_sodium_min",
+        "lab_sodium_min_missing",
+        "lab_test_variety",
+        "noncompliance_flag",
+        "note_word_count",
+        "region_West"
+      ],
+      "pairs": [
+        {
+          "dropped": "icu_flag",
+          "correlated_with": [
+            "icu_days"
+          ]
+        },
+        {
+          "dropped": "lab_creatinine_mean",
+          "correlated_with": [
+            "lab_creatinine_max"
+          ]
+        },
+        {
+          "dropped": "lab_creatinine_mean_missing",
+          "correlated_with": [
+            "lab_creatinine_max_missing"
+          ]
+        },
+        {
+          "dropped": "lab_creatinine_min",
+          "correlated_with": [
+            "lab_creatinine_max",
+            "lab_creatinine_mean"
+          ]
+        },
+        {
+          "dropped": "lab_creatinine_min_missing",
+          "correlated_with": [
+            "lab_creatinine_max_missing",
+            "lab_creatinine_mean_missing"
+          ]
+        },
+        {
+          "dropped": "lab_glucose_mean",
+          "correlated_with": [
+            "lab_glucose_max"
+          ]
+        },
+        {
+          "dropped": "lab_glucose_mean_missing",
+          "correlated_with": [
+            "lab_glucose_max_missing"
+          ]
+        },
+        {
+          "dropped": "lab_glucose_min",
+          "correlated_with": [
+            "lab_glucose_max",
+            "lab_glucose_mean"
+          ]
+        },
+        {
+          "dropped": "lab_glucose_min_missing",
+          "correlated_with": [
+            "lab_glucose_max_missing",
+            "lab_glucose_mean_missing"
+          ]
+        },
+        {
+          "dropped": "lab_hba1c_mean",
+          "correlated_with": [
+            "lab_hba1c_max"
+          ]
+        },
+        {
+          "dropped": "lab_hba1c_mean_missing",
+          "correlated_with": [
+            "lab_hba1c_max_missing"
+          ]
+        },
+        {
+          "dropped": "lab_hba1c_min",
+          "correlated_with": [
+            "lab_hba1c_max",
+            "lab_hba1c_mean"
+          ]
+        },
+        {
+          "dropped": "lab_hba1c_min_missing",
+          "correlated_with": [
+            "lab_hba1c_max_missing",
+            "lab_hba1c_mean_missing"
+          ]
+        },
+        {
+          "dropped": "lab_hemoglobin_mean",
+          "correlated_with": [
+            "lab_hemoglobin_max"
+          ]
+        },
+        {
+          "dropped": "lab_hemoglobin_mean_missing",
+          "correlated_with": [
+            "lab_hemoglobin_max_missing"
+          ]
+        },
+        {
+          "dropped": "lab_hemoglobin_min",
+          "correlated_with": [
+            "lab_hemoglobin_max",
+            "lab_hemoglobin_mean"
+          ]
+        },
+        {
+          "dropped": "lab_hemoglobin_min_missing",
+          "correlated_with": [
+            "lab_hemoglobin_max_missing",
+            "lab_hemoglobin_mean_missing"
+          ]
+        },
+        {
+          "dropped": "lab_potassium_mean",
+          "correlated_with": [
+            "lab_potassium_max"
+          ]
+        },
+        {
+          "dropped": "lab_potassium_mean_missing",
+          "correlated_with": [
+            "lab_potassium_max_missing"
+          ]
+        },
+        {
+          "dropped": "lab_potassium_min",
+          "correlated_with": [
+            "lab_potassium_max",
+            "lab_potassium_mean"
+          ]
+        },
+        {
+          "dropped": "lab_potassium_min_missing",
+          "correlated_with": [
+            "lab_potassium_max_missing",
+            "lab_potassium_mean_missing"
+          ]
+        },
+        {
+          "dropped": "lab_sodium_mean",
+          "correlated_with": [
+            "lab_sodium_max"
+          ]
+        },
+        {
+          "dropped": "lab_sodium_mean_missing",
+          "correlated_with": [
+            "lab_sodium_max_missing"
+          ]
+        },
+        {
+          "dropped": "lab_sodium_min",
+          "correlated_with": [
+            "lab_sodium_max",
+            "lab_sodium_mean"
+          ]
+        },
+        {
+          "dropped": "lab_sodium_min_missing",
+          "correlated_with": [
+            "lab_sodium_max_missing",
+            "lab_sodium_mean_missing"
+          ]
+        },
+        {
+          "dropped": "lab_test_variety",
+          "correlated_with": [
+            "lab_test_count"
+          ]
+        },
+        {
+          "dropped": "noncompliance_flag",
+          "correlated_with": [
+            "breathlessness_flag"
+          ]
+        },
+        {
+          "dropped": "note_word_count",
+          "correlated_with": [
+            "note_char_len"
+          ]
+        },
+        {
+          "dropped": "region_West",
+          "correlated_with": [
+            "city_Rewari"
+          ]
+        }
+      ]
+    },
+    "mutual_information": {
+      "method": "mutual_information",
+      "n_in": 100,
+      "n_out": 25,
+      "ranking": [
+        {
+          "feature": "prior_admissions_12m",
+          "mutual_information": 0.040032
+        },
+        {
+          "feature": "days_since_last_discharge",
+          "mutual_information": 0.018203
+        },
+        {
+          "feature": "distance_to_hospital_km",
+          "mutual_information": 0.015162
+        },
+        {
+          "feature": "prior_mean_los",
+          "mutual_information": 0.011123
+        },
+        {
+          "feature": "age",
+          "mutual_information": 0.008651
+        },
+        {
+          "feature": "lab_hba1c_mean_missing",
+          "mutual_information": 0.008047
+        },
+        {
+          "feature": "comorbidity_count",
+          "mutual_information": 0.007674
+        },
+        {
+          "feature": "breathlessness_flag",
+          "mutual_information": 0.005619
+        },
+        {
+          "feature": "admission_dayofweek",
+          "mutual_information": 0.005586
+        },
+        {
+          "feature": "lab_test_count_missing",
+          "mutual_information": 0.005549
+        },
+        {
+          "feature": "lab_potassium_max_missing",
+          "mutual_information": 0.005418
+        },
+        {
+          "feature": "gender_Other",
+          "mutual_information": 0.005151
+        },
+        {
+          "feature": "lives_alone_flag",
+          "mutual_information": 0.004645
+        },
+        {
+          "feature": "city_Ghaziabad",
+          "mutual_information": 0.003985
+        },
+        {
+          "feature": "lab_sodium_min_missing",
+          "mutual_information": 0.003955
+        },
+        {
+          "feature": "lab_creatinine_mean_missing",
+          "mutual_information": 0.003936
+        },
+        {
+          "feature": "fall_risk_flag",
+          "mutual_information": 0.003709
+        },
+        {
+          "feature": "lab_hba1c_max_missing",
+          "mutual_information": 0.003491
+        },
+        {
+          "feature": "department_Pulmonology",
+          "mutual_information": 0.003362
+        },
+        {
+          "feature": "season_Summer",
+          "mutual_information": 0.003357
+        },
+        {
+          "feature": "bmi",
+          "mutual_information": 0.002998
+        },
+        {
+          "feature": "note_word_count",
+          "mutual_information": 0.002997
+        },
+        {
+          "feature": "days_to_followup",
+          "mutual_information": 0.002965
+        },
+        {
+          "feature": "lab_hemoglobin_max",
+          "mutual_information": 0.002912
+        },
+        {
+          "feature": "lab_creatinine_min_missing",
+          "mutual_information": 0.002811
+        }
+      ]
+    },
+    "tree_importance": {
+      "method": "tree_importance",
+      "n_in": 100,
+      "n_out": 25,
+      "ranking": [
+        {
+          "feature": "prior_admissions_12m",
+          "importance": 0.109945
+        },
+        {
+          "feature": "days_since_last_discharge",
+          "importance": 0.069336
+        },
+        {
+          "feature": "comorbidity_count",
+          "importance": 0.041953
+        },
+        {
+          "feature": "prior_mean_los",
+          "importance": 0.041086
+        },
+        {
+          "feature": "bmi",
+          "importance": 0.029908
+        },
+        {
+          "feature": "distance_to_hospital_km",
+          "importance": 0.026234
+        },
+        {
+          "feature": "age",
+          "importance": 0.023827
+        },
+        {
+          "feature": "lab_glucose_max",
+          "importance": 0.020446
+        },
+        {
+          "feature": "lab_potassium_min",
+          "importance": 0.020379
+        },
+        {
+          "feature": "lab_hemoglobin_mean",
+          "importance": 0.020357
+        },
+        {
+          "feature": "lab_sodium_mean",
+          "importance": 0.020352
+        },
+        {
+          "feature": "lab_hemoglobin_min",
+          "importance": 0.020206
+        },
+        {
+          "feature": "length_of_stay_days",
+          "importance": 0.020199
+        },
+        {
+          "feature": "num_medications",
+          "importance": 0.020014
+        },
+        {
+          "feature": "lab_creatinine_max",
+          "importance": 0.019884
+        },
+        {
+          "feature": "lab_hemoglobin_max",
+          "importance": 0.019806
+        },
+        {
+          "feature": "lab_potassium_max",
+          "importance": 0.019734
+        },
+        {
+          "feature": "lab_sodium_max",
+          "importance": 0.019558
+        },
+        {
+          "feature": "lab_glucose_min",
+          "importance": 0.019547
+        },
+        {
+          "feature": "lab_sodium_min",
+          "importance": 0.019255
+        },
+        {
+          "feature": "lab_potassium_mean",
+          "importance": 0.019128
+        },
+        {
+          "feature": "days_to_followup",
+          "importance": 0.018975
+        },
+        {
+          "feature": "lab_hba1c_max",
+          "importance": 0.018886
+        },
+        {
+          "feature": "lab_glucose_mean",
+          "importance": 0.018544
+        },
+        {
+          "feature": "lab_hba1c_mean",
+          "importance": 0.018382
+        }
+      ]
+    },
+    "recursive_feature_elimination": {
+      "method": "recursive_feature_elimination",
+      "n_in": 100,
+      "n_out": 20,
+      "ranking": [
+        {
+          "feature": "admission_dayofweek",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "admission_type_Emergency",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "bmi",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "city_Gurugram",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "comorbidity_count",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "discharge_disposition_Nursing facility",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "discharge_disposition_Rehab",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "department_General Medicine",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "icu_days",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "followup_scheduled",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "is_weekend_admission",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "insurance_type_Private",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "season_Winter",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "region_North",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "prior_admissions_12m",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "length_of_stay_days",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "social_support_score",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "num_medications",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "num_procedures",
+          "rfe_rank": 1
+        },
+        {
+          "feature": "polypharmacy_flag",
+          "rfe_rank": 1
+        }
+      ]
+    }
+  },
+  "consensus_selected": [
+    "bmi",
+    "comorbidity_count",
+    "prior_admissions_12m",
+    "admission_dayofweek",
+    "age",
+    "days_since_last_discharge",
+    "days_to_followup",
+    "distance_to_hospital_km",
+    "lab_hemoglobin_max",
+    "length_of_stay_days",
+    "num_medications",
+    "prior_mean_los",
+    "admission_type_Emergency",
+    "breathlessness_flag",
+    "city_Ghaziabad",
+    "city_Gurugram",
+    "department_General Medicine",
+    "department_Pulmonology",
+    "discharge_disposition_Nursing facility",
+    "discharge_disposition_Rehab",
+    "followup_scheduled",
+    "gender_Other",
+    "icu_days",
+    "insurance_type_Private",
+    "is_weekend_admission",
+    "lab_creatinine_max",
+    "lab_glucose_max",
+    "lab_hba1c_max",
+    "lab_hba1c_max_missing",
+    "lab_potassium_max",
+    "lab_potassium_max_missing",
+    "lab_sodium_max",
+    "lives_alone_flag",
+    "num_procedures",
+    "polypharmacy_flag",
+    "region_North",
+    "season_Summer",
+    "season_Winter",
+    "social_support_score"
+  ],
+  "consensus_count": 39
+}

@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-core.txt
+      - name: Smoke pipeline
+        run: python scripts/run_pipeline.py --data --features
+      - name: Tests
+        run: pytest -q

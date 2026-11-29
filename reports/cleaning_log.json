@@ -1,0 +1,191 @@
+{
+  "entries": [
+    {
+      "table": "patients",
+      "action": "drop_blank_ids",
+      "rows_affected": 0,
+      "detail": ""
+    },
+    {
+      "table": "patients",
+      "action": "drop_duplicate_patient_ids",
+      "rows_affected": 30,
+      "detail": ""
+    },
+    {
+      "table": "patients",
+      "action": "invalid_birth_dates",
+      "rows_affected": 5,
+      "detail": ""
+    },
+    {
+      "table": "patients",
+      "action": "invalid_ages",
+      "rows_affected": 0,
+      "detail": ""
+    },
+    {
+      "table": "patients",
+      "action": "birth_dates_repaired_from_age",
+      "rows_affected": 5,
+      "detail": ""
+    },
+    {
+      "table": "patients",
+      "action": "gender_normalised",
+      "rows_affected": 49,
+      "detail": ""
+    },
+    {
+      "table": "patients",
+      "action": "city_normalised_or_unknown",
+      "rows_affected": 0,
+      "detail": ""
+    },
+    {
+      "table": "patients",
+      "action": "bmi_missing_or_impossible",
+      "rows_affected": 104,
+      "detail": ""
+    },
+    {
+      "table": "patients",
+      "action": "social_support_missing",
+      "rows_affected": 150,
+      "detail": ""
+    },
+    {
+      "table": "patients",
+      "action": "distance_missing_or_impossible",
+      "rows_affected": 3,
+      "detail": ""
+    },
+    {
+      "table": "patients",
+      "action": "insurance_type_normalised",
+      "rows_affected": 0,
+      "detail": ""
+    },
+    {
+      "table": "patients",
+      "action": "smoker_normalised",
+      "rows_affected": 0,
+      "detail": ""
+    },
+    {
+      "table": "patients",
+      "action": "primary_language_normalised",
+      "rows_affected": 0,
+      "detail": ""
+    },
+    {
+      "table": "encounters",
+      "action": "drop_duplicate_encounter_ids",
+      "rows_affected": 0,
+      "detail": ""
+    },
+    {
+      "table": "encounters",
+      "action": "unparseable_dates",
+      "rows_affected": 0,
+      "detail": ""
+    },
+    {
+      "table": "encounters",
+      "action": "reversed_dates_swapped",
+      "rows_affected": 3703,
+      "detail": ""
+    },
+    {
+      "table": "encounters",
+      "action": "invalid_length_of_stay",
+      "rows_affected": 154,
+      "detail": ""
+    },
+    {
+      "table": "encounters",
+      "action": "department_normalised",
+      "rows_affected": 0,
+      "detail": ""
+    },
+    {
+      "table": "encounters",
+      "action": "admission_type_normalised",
+      "rows_affected": 0,
+      "detail": ""
+    },
+    {
+      "table": "encounters",
+      "action": "discharge_disposition_missing",
+      "rows_affected": 463,
+      "detail": ""
+    },
+    {
+      "table": "encounters",
+      "action": "future_admission_dates",
+      "rows_affected": 133,
+      "detail": ""
+    },
+    {
+      "table": "labs",
+      "action": "drop_duplicate_lab_ids",
+      "rows_affected": 0,
+      "detail": ""
+    },
+    {
+      "table": "labs",
+      "action": "drop_unknown_test_names",
+      "rows_affected": 0,
+      "detail": ""
+    },
+    {
+      "table": "labs",
+      "action": "impossible_or_missing_values",
+      "rows_affected": 1624,
+      "detail": ""
+    },
+    {
+      "table": "labs",
+      "action": "unit_normalised",
+      "rows_affected": 2898,
+      "detail": ""
+    },
+    {
+      "table": "notes",
+      "action": "drop_duplicate_note_ids",
+      "rows_affected": 54,
+      "detail": ""
+    },
+    {
+      "table": "notes",
+      "action": "drop_empty_notes",
+      "rows_affected": 107,
+      "detail": ""
+    },
+    {
+      "table": "monthly_operations",
+      "action": "parsed_month",
+      "rows_affected": 36,
+      "detail": ""
+    },
+    {
+      "table": "labs",
+      "action": "drop_orphaned_encounters",
+      "rows_affected": 595,
+      "detail": ""
+    },
+    {
+      "table": "notes",
+      "action": "drop_orphaned_encounters",
+      "rows_affected": 43,
+      "detail": ""
+    },
+    {
+      "table": "patients",
+      "action": "drop_patients_without_encounters",
+      "rows_affected": 0,
+      "detail": ""
+    }
+  ],
+  "total_actions": 31
+}

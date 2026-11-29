@@ -1,0 +1,11 @@
+column,iqr,zscore,modified_zscore,table
+age,0,0,0,patients
+bmi,9,3,1,patients
+distance_to_hospital_km,101,32,100,patients
+social_support_score,0,0,0,patients
+comorbidity_count,12,12,4,patients
+length_of_stay_days,380,226,226,encounters
+icu_days,2895,674,0,encounters
+num_procedures,0,0,0,encounters
+num_medications,133,22,22,encounters
+prior_mean_los,1931,103,262,encounters

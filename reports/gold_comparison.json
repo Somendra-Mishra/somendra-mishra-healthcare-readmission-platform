@@ -1,0 +1,17 @@
+{
+  "provided_gold_summary": {
+    "total_appointments": "1",
+    "completed": "1",
+    "cancelled": "0",
+    "no_shows": "0",
+    "completion_rate_pct": "100"
+  },
+  "rebuilt_gold_summary": {
+    "total_appointments": 1.0,
+    "completed": 1.0,
+    "cancelled": 0.0,
+    "no_shows": 0.0,
+    "completion_rate_pct": 100.0
+  },
+  "note": "The provided Gold summary describes 1 appointment because the naive inner join dropped 298 rows. The rebuilt Gold reports only fully matched rows and separately accounts for every quarantined row."
+}

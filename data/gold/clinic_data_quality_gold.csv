@@ -1,0 +1,6 @@
+quality_flag,appointments
+unknown_patient|unknown_doctor,266
+unknown_doctor,16
+unknown_patient,15
+unknown_doctor|unknown_status,1
+clean,1

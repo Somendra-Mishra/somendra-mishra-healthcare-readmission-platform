@@ -1,0 +1,11 @@
+{
+  "appointments_in": 299,
+  "appointments_trustworthy": 1,
+  "appointments_quarantined": 281,
+  "appointments_repairable_partial": 17,
+  "bills_in": 300,
+  "bills_orphaned": 1,
+  "amount_rows_repaired": 17,
+  "status_rows_normalised": 41,
+  "payment_rows_normalised": 0
+}

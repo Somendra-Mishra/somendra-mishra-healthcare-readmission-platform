@@ -1,0 +1,7 @@
+# Optional dependencies — the pipeline degrades gracefully without them.
+# ydata-profiling is NOT installable on Python 3.14 (requires <3.14).
+# A built-in HTML profiler and Sweetviz cover automated EDA instead.
+mlflow>=3.18,<4
+dask[dataframe]>=2026.11
+sweetviz>=2.3,<3
+umap-learn>=0.6,<1

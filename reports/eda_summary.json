@@ -1,0 +1,168 @@
+{
+  "target_profile": {
+    "n": 13587,
+    "not_readmitted": 11815,
+    "readmitted": 1772,
+    "readmission_rate_pct": 13.04,
+    "imbalance_ratio": 6.67
+  },
+  "top_discriminating_features": [
+    {
+      "feature": "days_since_last_discharge",
+      "mean_not_readmitted": 230.003,
+      "mean_readmitted": 113.031,
+      "median_not_readmitted": 103.0,
+      "median_readmitted": 66.0,
+      "difference": -116.972
+    },
+    {
+      "feature": "prior_admissions_12m",
+      "mean_not_readmitted": 2.072,
+      "mean_readmitted": 3.46,
+      "median_not_readmitted": 2.0,
+      "median_readmitted": 3.0,
+      "difference": 1.389
+    },
+    {
+      "feature": "distance_to_hospital_km",
+      "mean_not_readmitted": 11.256,
+      "mean_readmitted": 11.932,
+      "median_not_readmitted": 7.8,
+      "median_readmitted": 7.9,
+      "difference": 0.676
+    },
+    {
+      "feature": "comorbidity_count",
+      "mean_not_readmitted": 2.179,
+      "mean_readmitted": 2.799,
+      "median_not_readmitted": 2.0,
+      "median_readmitted": 3.0,
+      "difference": 0.62
+    },
+    {
+      "feature": "length_of_stay_days",
+      "mean_not_readmitted": 5.459,
+      "mean_readmitted": 6.059,
+      "median_not_readmitted": 5.0,
+      "median_readmitted": 5.0,
+      "difference": 0.6
+    },
+    {
+      "feature": "prior_mean_los",
+      "mean_not_readmitted": 4.84,
+      "mean_readmitted": 5.35,
+      "median_not_readmitted": 5.0,
+      "median_readmitted": 5.33,
+      "difference": 0.509
+    },
+    {
+      "feature": "num_medications",
+      "mean_not_readmitted": 8.913,
+      "mean_readmitted": 9.357,
+      "median_not_readmitted": 9.0,
+      "median_readmitted": 9.0,
+      "difference": 0.444
+    },
+    {
+      "feature": "social_support_score",
+      "mean_not_readmitted": 5.487,
+      "mean_readmitted": 5.089,
+      "median_not_readmitted": 5.0,
+      "median_readmitted": 5.0,
+      "difference": -0.398
+    },
+    {
+      "feature": "days_to_followup",
+      "mean_not_readmitted": 16.554,
+      "mean_readmitted": 16.843,
+      "median_not_readmitted": 17.0,
+      "median_readmitted": 17.0,
+      "difference": 0.289
+    },
+    {
+      "feature": "bmi",
+      "mean_not_readmitted": 27.132,
+      "mean_readmitted": 27.398,
+      "median_not_readmitted": 27.1,
+      "median_readmitted": 27.1,
+      "difference": 0.265
+    }
+  ],
+  "department_rates": [
+    {
+      "department": "Cardiology",
+      "encounters": 2671,
+      "readmissions": 392.0,
+      "readmission_rate_pct": 14.68
+    },
+    {
+      "department": "Oncology",
+      "encounters": 2099,
+      "readmissions": 308.0,
+      "readmission_rate_pct": 14.67
+    },
+    {
+      "department": "Neurology",
+      "encounters": 1444,
+      "readmissions": 196.0,
+      "readmission_rate_pct": 13.57
+    },
+    {
+      "department": "Pulmonology",
+      "encounters": 1937,
+      "readmissions": 256.0,
+      "readmission_rate_pct": 13.22
+    },
+    {
+      "department": "Orthopedics",
+      "encounters": 2319,
+      "readmissions": 279.0,
+      "readmission_rate_pct": 12.03
+    },
+    {
+      "department": "General Medicine",
+      "encounters": 3117,
+      "readmissions": 341.0,
+      "readmission_rate_pct": 10.94
+    }
+  ],
+  "insurance_rates": [
+    {
+      "insurance_type": "Charity",
+      "encounters": 660,
+      "readmissions": 104.0,
+      "readmission_rate_pct": 15.76
+    },
+    {
+      "insurance_type": "Private",
+      "encounters": 6202,
+      "readmissions": 865.0,
+      "readmission_rate_pct": 13.95
+    },
+    {
+      "insurance_type": "Public",
+      "encounters": 4694,
+      "readmissions": 561.0,
+      "readmission_rate_pct": 11.95
+    },
+    {
+      "insurance_type": "Self-pay",
+      "encounters": 2031,
+      "readmissions": 242.0,
+      "readmission_rate_pct": 11.92
+    }
+  ],
+  "figures": [
+    "reports\\figures\\01_target_balance.png",
+    "reports\\figures\\02_department_readmission.png",
+    "reports\\figures\\03_insurance_readmission.png",
+    "reports\\figures\\04_age_distribution.png",
+    "reports\\figures\\05_los_distribution.png",
+    "reports\\figures\\06_prior_admissions.png",
+    "reports\\figures\\07_followup_effect.png",
+    "reports\\figures\\08_correlation_heatmap.png",
+    "reports\\figures\\09_missingness.png",
+    "reports\\figures\\10_age_insurance_heatmap.png",
+    "reports\\figures\\11_lab_distributions.png"
+  ]
+}

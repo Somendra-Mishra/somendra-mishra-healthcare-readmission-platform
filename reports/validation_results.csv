@@ -1,0 +1,34 @@
+rule,table,column,severity,failed_rows,total_rows,passed,detail,failure_pct
+patient_id_unique,patients,patient_id,error,0,1500,True,,0.0
+age_within_bounds,patients,age,error,0,1500,True,"expected [18, 110]",0.0
+bmi_within_bounds,patients,bmi,warning,0,1500,True,"expected [10, 60]",0.0
+social_support_score_within_bounds,patients,social_support_score,error,0,1500,True,"expected [1, 10]",0.0
+comorbidity_count_within_bounds,patients,comorbidity_count,error,0,1500,True,"expected [0, 15]",0.0
+distance_to_hospital_km_within_bounds,patients,distance_to_hospital_km,error,0,1500,True,"expected [0, 150]",0.0
+gender_allowed_values,patients,gender,warning,0,1500,True,"allowed=['Female', 'Male', 'Other']",0.0
+insurance_type_allowed_values,patients,insurance_type,warning,0,1500,True,"allowed=['Private', 'Public', 'Self-pay', 'Charity']",0.0
+city_allowed_values,patients,city,warning,0,1500,True,"allowed=['Delhi', 'Gurugram', 'Faridabad', 'Rewari', 'Noida', 'Ghaziabad', 'Unknown']",0.0
+birth_date_not_null,patients,birth_date,error,0,1500,True,,0.0
+birth_date_in_past,patients,birth_date,error,0,1500,True,no future birth dates,0.0
+encounter_id_unique,encounters,encounter_id,error,0,15328,True,,0.0
+length_of_stay_days_within_bounds,encounters,length_of_stay_days,error,0,15328,True,"expected [1, 60]",0.0
+icu_days_within_bounds,encounters,icu_days,error,0,15328,True,"expected [0, 60]",0.0
+num_medications_within_bounds,encounters,num_medications,error,0,15328,True,"expected [0, 40]",0.0
+num_procedures_within_bounds,encounters,num_procedures,error,0,15328,True,"expected [0, 20]",0.0
+department_allowed_values,encounters,department,warning,0,15328,True,"allowed=['Cardiology', 'Oncology', 'Orthopedics', 'General Medicine', 'Pulmonology', 'Neurology']",0.0
+admission_type_allowed_values,encounters,admission_type,warning,0,15328,True,"allowed=['Emergency', 'Elective', 'Urgent']",0.0
+discharge_disposition_allowed_values,encounters,discharge_disposition,warning,0,15328,True,"allowed=['Home', 'Rehab', 'Nursing facility', 'Home with home care', 'Unknown']",0.0
+icu_days_le_los,encounters,icu_days,error,0,15328,True,ICU days cannot exceed length of stay,0.0
+discharge_after_admission,encounters,discharge_date,error,0,15328,True,,0.0
+followup_days_only_when_scheduled,encounters,days_to_followup,warning,0,15328,True,,0.0
+target_is_binary_or_missing,encounters,readmitted_30d,error,0,15328,True,index encounters carry 0/1; readmission encounters carry NaN,0.0
+encounter_patient_exists,encounters,patient_id,error,0,15328,True,every encounter must reference a known patient,0.0
+lab_encounter_exists,labs,encounter_id,error,0,67245,True,,0.0
+note_encounter_exists,clinical_notes,encounter_id,error,0,5231,True,,0.0
+lab_id_unique,labs,lab_id,error,0,67245,True,,0.0
+lab_value_positive,labs,value,error,0,67245,True,,0.0
+lab_test_known,labs,test_name,error,0,67245,True,,0.0
+note_id_unique,clinical_notes,note_id,error,0,5231,True,,0.0
+note_text_non_empty,clinical_notes,note_text,error,0,5231,True,,0.0
+bed_occupancy_pct_within_bounds,monthly_operations,bed_occupancy_pct,error,0,36,True,"expected [0, 100]",0.0
+readmissions_le_admissions,monthly_operations,,error,0,36,True,,0.0

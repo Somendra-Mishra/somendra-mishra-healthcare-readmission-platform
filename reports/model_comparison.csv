@@ -1,0 +1,4 @@
+model,test_accuracy,test_balanced_accuracy,test_precision,test_recall,test_f1,test_roc_auc,test_pr_auc,test_brier,test_true_negatives,test_false_positives,test_false_negatives,test_true_positives,cv_accuracy,cv_balanced_accuracy,cv_precision,cv_recall,cv_f1,cv_roc_auc,cv_pr_auc,cv_brier,cv_true_negatives,cv_false_positives,cv_false_negatives,cv_true_positives,cv_cv_folds,decision_threshold,fit_seconds
+logistic_regression,0.7812,0.6861,0.3044,0.5584,0.394,0.7618,0.3511,0.1982,1717,393,136,172,0.7879,0.685,0.3176,0.5478,0.3974,0.7546,0.3374,0.196,1388.2,299.6,110.6,135.6,5.0,0.593,1.99
+gradient_boosting,0.7705,0.6993,0.3005,0.6039,0.4013,0.7621,0.3219,0.0994,1677,433,122,186,0.7733,0.6798,0.2976,0.5542,0.3853,0.7418,0.3203,0.1,1359.2,328.6,109.8,136.4,5.0,0.165,93.42
+random_forest,0.7395,0.6885,0.2713,0.6201,0.3775,0.7505,0.3025,0.1328,1597,513,117,191,0.7749,0.6628,0.2863,0.5131,0.3665,0.7193,0.2803,0.1326,1371.6,316.2,119.2,127.0,5.0,0.363,13.55

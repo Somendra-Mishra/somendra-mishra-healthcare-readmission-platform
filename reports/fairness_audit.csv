@@ -1,0 +1,12 @@
+attribute,group,n,actual_positives,actual_rate_pct,mean_predicted_risk_pct,recall,roc_auc,flag_small_sample
+age_band,18–39,755,85,11.26,40.35,0.494,0.763,False
+age_band,40–59,728,101,13.87,42.97,0.604,0.763,False
+age_band,60–74,557,70,12.57,43.02,0.571,0.744,False
+age_band,75+,378,52,13.76,44.25,0.558,0.775,False
+gender,Female,1219,140,11.48,41.15,0.521,0.745,False
+gender,Male,1141,159,13.94,43.84,0.591,0.767,False
+gender,Other,58,9,15.52,38.83,0.556,0.896,True
+insurance_type,Charity,110,24,21.82,48.75,0.667,0.732,False
+insurance_type,Private,1101,141,12.81,44.64,0.596,0.759,False
+insurance_type,Public,832,103,12.38,39.64,0.524,0.779,False
+insurance_type,Self-pay,375,40,10.67,39.85,0.45,0.736,False

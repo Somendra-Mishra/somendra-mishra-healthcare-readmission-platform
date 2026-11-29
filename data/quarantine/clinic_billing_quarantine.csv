@@ -1,0 +1,2 @@
+bill_id,appointment_id,amount,payment_status,amount_raw,payment_status_raw,amount_parse_ok,appointment_match,quality_flag
+B00013,A00013,1500.0,Pending,1500,Pending,True,False,orphan_appointment

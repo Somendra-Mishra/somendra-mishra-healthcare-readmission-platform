@@ -1,0 +1,202 @@
+{
+  "leakage_demonstration": {
+    "columns": [
+      {
+        "column": "readmission_diagnosis",
+        "kind": "categorical",
+        "readmission_rate_by_value": {
+          "(missing)": 0.0,
+          "AKI": 100.0,
+          "COPD exacerbation": 100.0,
+          "Heart failure": 100.0,
+          "Pneumonia": 100.0,
+          "Sepsis": 100.0
+        },
+        "separable": true
+      },
+      {
+        "column": "post_discharge_call_completed",
+        "kind": "numeric",
+        "readmission_rate_when_present_pct": 13.04,
+        "readmission_rate_when_missing_pct": NaN,
+        "separable": false
+      },
+      {
+        "column": "case_manager_assigned_after_readmission",
+        "kind": "numeric",
+        "readmission_rate_when_present_pct": 13.04,
+        "readmission_rate_when_missing_pct": NaN,
+        "separable": false
+      }
+    ],
+    "verdict": "Every one of these columns is recorded only after the readmission event. Any model using them would score near-perfectly offline and fail completely in production. They are excluded in features.py and the exclusion is asserted by a unit test."
+  },
+  "leakage_score": {
+    "leaky": {
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "n_features": 3
+    },
+    "honest": {
+      "roc_auc": 0.7188,
+      "pr_auc": 0.3085,
+      "n_features": 4
+    },
+    "gap_roc_auc": 0.2812,
+    "note": "The leaky model is not 'better'; it is measuring the outcome. This is why leakage detection is a mandatory step, not a nice-to-have."
+  },
+  "fairness_summary": {
+    "age_band": {
+      "max_rate_gap_pct": 2.61,
+      "max_recall_gap": 0.11,
+      "groups": [
+        "18\u201339",
+        "40\u201359",
+        "60\u201374",
+        "75+"
+      ]
+    },
+    "gender": {
+      "max_rate_gap_pct": 4.04,
+      "max_recall_gap": 0.07,
+      "groups": [
+        "Female",
+        "Male",
+        "Other"
+      ]
+    },
+    "insurance_type": {
+      "max_rate_gap_pct": 11.15,
+      "max_recall_gap": 0.217,
+      "groups": [
+        "Charity",
+        "Private",
+        "Public",
+        "Self-pay"
+      ]
+    }
+  },
+  "fairness_table": [
+    {
+      "attribute": "age_band",
+      "group": "18\u201339",
+      "n": 755,
+      "actual_positives": 85,
+      "actual_rate_pct": 11.26,
+      "mean_predicted_risk_pct": 40.35,
+      "recall": 0.494,
+      "roc_auc": 0.763,
+      "flag_small_sample": false
+    },
+    {
+      "attribute": "age_band",
+      "group": "40\u201359",
+      "n": 728,
+      "actual_positives": 101,
+      "actual_rate_pct": 13.87,
+      "mean_predicted_risk_pct": 42.97,
+      "recall": 0.604,
+      "roc_auc": 0.763,
+      "flag_small_sample": false
+    },
+    {
+      "attribute": "age_band",
+      "group": "60\u201374",
+      "n": 557,
+      "actual_positives": 70,
+      "actual_rate_pct": 12.57,
+      "mean_predicted_risk_pct": 43.02,
+      "recall": 0.571,
+      "roc_auc": 0.744,
+      "flag_small_sample": false
+    },
+    {
+      "attribute": "age_band",
+      "group": "75+",
+      "n": 378,
+      "actual_positives": 52,
+      "actual_rate_pct": 13.76,
+      "mean_predicted_risk_pct": 44.25,
+      "recall": 0.558,
+      "roc_auc": 0.775,
+      "flag_small_sample": false
+    },
+    {
+      "attribute": "gender",
+      "group": "Female",
+      "n": 1219,
+      "actual_positives": 140,
+      "actual_rate_pct": 11.48,
+      "mean_predicted_risk_pct": 41.15,
+      "recall": 0.521,
+      "roc_auc": 0.745,
+      "flag_small_sample": false
+    },
+    {
+      "attribute": "gender",
+      "group": "Male",
+      "n": 1141,
+      "actual_positives": 159,
+      "actual_rate_pct": 13.94,
+      "mean_predicted_risk_pct": 43.84,
+      "recall": 0.591,
+      "roc_auc": 0.767,
+      "flag_small_sample": false
+    },
+    {
+      "attribute": "gender",
+      "group": "Other",
+      "n": 58,
+      "actual_positives": 9,
+      "actual_rate_pct": 15.52,
+      "mean_predicted_risk_pct": 38.83,
+      "recall": 0.556,
+      "roc_auc": 0.896,
+      "flag_small_sample": true
+    },
+    {
+      "attribute": "insurance_type",
+      "group": "Charity",
+      "n": 110,
+      "actual_positives": 24,
+      "actual_rate_pct": 21.82,
+      "mean_predicted_risk_pct": 48.75,
+      "recall": 0.667,
+      "roc_auc": 0.732,
+      "flag_small_sample": false
+    },
+    {
+      "attribute": "insurance_type",
+      "group": "Private",
+      "n": 1101,
+      "actual_positives": 141,
+      "actual_rate_pct": 12.81,
+      "mean_predicted_risk_pct": 44.64,
+      "recall": 0.596,
+      "roc_auc": 0.759,
+      "flag_small_sample": false
+    },
+    {
+      "attribute": "insurance_type",
+      "group": "Public",
+      "n": 832,
+      "actual_positives": 103,
+      "actual_rate_pct": 12.38,
+      "mean_predicted_risk_pct": 39.64,
+      "recall": 0.524,
+      "roc_auc": 0.779,
+      "flag_small_sample": false
+    },
+    {
+      "attribute": "insurance_type",
+      "group": "Self-pay",
+      "n": 375,
+      "actual_positives": 40,
+      "actual_rate_pct": 10.67,
+      "mean_predicted_risk_pct": 39.85,
+      "recall": 0.45,
+      "roc_auc": 0.736,
+      "flag_small_sample": false
+    }
+  ]
+}

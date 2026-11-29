@@ -1,0 +1,57 @@
+{
+  "seed": 42,
+  "random_state": 42,
+  "python_version": "3.14.7",
+  "pandas_version": "3.1.1",
+  "numpy_version": "2.5.5",
+  "study_window": [
+    "2023-01-01",
+    "2026-06-30"
+  ],
+  "files": {
+    "clinical_notes.csv": {
+      "size_bytes": 925919,
+      "sha256_16": "183a0db0f7a0f32c"
+    },
+    "encounters.csv": {
+      "size_bytes": 1713000,
+      "sha256_16": "a65fd8308a34be96"
+    },
+    "hospital_directory.html": {
+      "size_bytes": 900,
+      "sha256_16": "407f2250764df609"
+    },
+    "injected_defects.json": {
+      "size_bytes": 2626,
+      "sha256_16": "3725d13ac4e43366"
+    },
+    "labs.csv": {
+      "size_bytes": 3681654,
+      "sha256_16": "7d25fe9298e80445"
+    },
+    "meridian.db": {
+      "size_bytes": 7188480,
+      "sha256_16": "205e26686922054b"
+    },
+    "metadata.json": {
+      "size_bytes": 3639,
+      "sha256_16": "f588b70e60c59937"
+    },
+    "monthly_operations.csv": {
+      "size_bytes": 1617,
+      "sha256_16": "9cf9571b9e32b470"
+    },
+    "patients.csv": {
+      "size_bytes": 143652,
+      "sha256_16": "51d020ae90f20431"
+    },
+    "patients.xlsx": {
+      "size_bytes": 120666,
+      "sha256_16": "73215d7adb1c623b"
+    },
+    "patients_nested.json": {
+      "size_bytes": 329273,
+      "sha256_16": "421fa48421aae561"
+    }
+  }
+}

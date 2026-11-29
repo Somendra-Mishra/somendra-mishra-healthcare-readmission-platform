@@ -1,0 +1,110 @@
+[
+  {
+    "table": "patients",
+    "column": "bmi",
+    "rows_affected": 90,
+    "description": "Missing BMI (6%)"
+  },
+  {
+    "table": "patients",
+    "column": "bmi",
+    "rows_affected": 15,
+    "description": "BMI stored as text 'N/A' (1%)"
+  },
+  {
+    "table": "patients",
+    "column": "social_support_score",
+    "rows_affected": 150,
+    "description": "Missing social support score (10%)"
+  },
+  {
+    "table": "patients",
+    "column": "gender",
+    "rows_affected": 120,
+    "description": "Gender casing/abbreviation variants (8%)"
+  },
+  {
+    "table": "patients",
+    "column": "city",
+    "rows_affected": 75,
+    "description": "City in upper case (5%)"
+  },
+  {
+    "table": "patients",
+    "column": "distance_to_hospital_km",
+    "rows_affected": 3,
+    "description": "Impossible distance 9999 km (3 rows)"
+  },
+  {
+    "table": "patients",
+    "column": "birth_date",
+    "rows_affected": 5,
+    "description": "Future birth date (5 rows)"
+  },
+  {
+    "table": "patients",
+    "column": "all",
+    "rows_affected": 30,
+    "description": "Duplicate patient rows (2%)"
+  },
+  {
+    "table": "encounters",
+    "column": "discharge_disposition",
+    "rows_affected": 463,
+    "description": "Missing discharge disposition (3%)"
+  },
+  {
+    "table": "encounters",
+    "column": "length_of_stay_days",
+    "rows_affected": 154,
+    "description": "Zero/negative length of stay (1%)"
+  },
+  {
+    "table": "encounters",
+    "column": "admission_date",
+    "rows_affected": 154,
+    "description": "Discharge date before admission date (1%)"
+  },
+  {
+    "table": "encounters",
+    "column": "admission_date",
+    "rows_affected": 1546,
+    "description": "Mixed date format DD/MM/YYYY (10%)"
+  },
+  {
+    "table": "encounters",
+    "column": "department",
+    "rows_affected": 773,
+    "description": "Department in upper case (5%)"
+  },
+  {
+    "table": "encounters",
+    "column": "days_to_followup",
+    "rows_affected": 309,
+    "description": "Follow-up delay of 90 days (2%)"
+  },
+  {
+    "table": "labs",
+    "column": "value",
+    "rows_affected": 1389,
+    "description": "Impossible lab values (2%)"
+  },
+  {
+    "table": "labs",
+    "column": "unit",
+    "rows_affected": 3473,
+    "description": "Inconsistent unit casing (5%)"
+  },
+  {
+    "table": "notes",
+    "column": "note_text",
+    "rows_affected": 107,
+    "description": "Empty clinical note (2%)"
+  },
+  {
+    "table": "notes",
+    "column": "all",
+    "rows_affected": 54,
+    "description": "Duplicate note rows (1%)"
+  }
+]
