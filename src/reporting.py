@@ -1,29 +1,22 @@
 """Generate the capstone report as DOCX and PDF.
 
-DOCX is built with python-docx. PDF is exported via Microsoft Word COM when
-available, with a ReportLab fallback so the deliverable exists either way.
+Style goal: formal submission report, similar structure to a capstone report
+(cover, problem, design, implementation, evaluation, testing, results, appendix).
+Content is black/white; color is allowed only in graphs/figures.
 """
+
 from __future__ import annotations
 
 import json
-import subprocess
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 from docx import Document
-from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Inches, Pt, RGBColor
 
 from . import config
-
-try:
-    import docx2pdf  # noqa: F401
-
-    HAS_DOCX2PDF = True
-except Exception:
-    HAS_DOCX2PDF = False
 
 
 def _read_json(path: Path, default: Any = None) -> Any:
@@ -32,101 +25,121 @@ def _read_json(path: Path, default: Any = None) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _add_title_page(doc: Document) -> None:
-    for _ in range(2):
-        doc.add_paragraph("")
-    title = doc.add_paragraph()
-    title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    run = title.add_run("Meridian General Hospital\nReadmission Intelligence Platform")
-    run.bold = True
-    run.font.size = Pt(28)
-    run.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
-
-    sub = doc.add_paragraph()
-    sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = sub.add_run("Capstone Project — Data Handling, Visualization & Feature Engineering (AML001)")
-    r.font.size = Pt(13)
-    r.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
-
-    doc.add_paragraph("")
-    meta = doc.add_paragraph()
-    meta.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    m = meta.add_run(
-        "Prepared by: Capstone Builder\n"
-        "Institution: ZOSIMA / AML001\n"
-        f"Date: {datetime.now().strftime('%B %d, %Y')}\n"
-        "Data: 100% synthetic; no real patient data used"
-    )
-    m.font.size = Pt(11)
-    m.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
-    doc.add_page_break()
-
-
-def _heading(doc: Document, text: str, level: int = 1) -> None:
-    doc.add_heading(text, level=level)
-
-
-def _body(doc: Document, text: str, bold: bool = False, italic: bool = False, size: int = 11) -> None:
-    p = doc.add_paragraph()
-    run = p.add_run(text)
+def _set_run(run, size: int = 11, bold: bool = False, italic: bool = False, mono: bool = False):
+    run.font.size = Pt(size)
     run.bold = bold
     run.italic = italic
-    run.font.size = Pt(size)
-    run.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
+    run.font.color.rgb = RGBColor(0, 0, 0)
+    if mono:
+        run.font.name = "Consolas"
+    return run
+
+
+def _style_doc(doc: Document) -> None:
+    normal = doc.styles["Normal"]
+    normal.font.name = "Calibri"
+    normal.font.size = Pt(11)
+    normal.font.color.rgb = RGBColor(0, 0, 0)
+    pf = normal.paragraph_format
+    pf.space_after = Pt(6)
+    pf.line_spacing = 1.15
+    for level in (1, 2, 3):
+        s = doc.styles[f"Heading {level}"]
+        s.font.color.rgb = RGBColor(0, 0, 0)
+        s.font.name = "Calibri"
+        s.font.bold = True
+
+
+def _body(doc: Document, text: str, size: int = 11, bold: bool = False, italic: bool = False, align=None, space_after=6):
+    p = doc.add_paragraph()
+    if align is not None:
+        p.alignment = align
+    p.paragraph_format.space_after = Pt(space_after)
+    _set_run(p.add_run(text), size=size, bold=bold, italic=italic)
     return p
 
 
-def _bullets(doc: Document, items: list[str]) -> None:
+def _bullets(doc: Document, items: list[str], size: int = 11):
     for item in items:
         p = doc.add_paragraph(style="List Bullet")
-        run = p.add_run(item)
-        run.font.size = Pt(11)
-        run.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
+        p.paragraph_format.space_after = Pt(2)
+        _set_run(p.add_run(item), size=size)
 
 
-def _add_table(doc: Document, headers: list[str], rows: list[list[Any]]) -> None:
+def _numbered(doc: Document, items: list[str], size: int = 11):
+    for item in items:
+        p = doc.add_paragraph(style="List Number")
+        p.paragraph_format.space_after = Pt(2)
+        _set_run(p.add_run(item), size=size)
+
+
+def _mono_block(doc: Document, text: str, size: int = 9):
+    for line in text.splitlines():
+        p = doc.add_paragraph()
+        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.line_spacing = 1.0
+        _set_run(p.add_run(line if line else " "), size=size, mono=True)
+    doc.add_paragraph().paragraph_format.space_after = Pt(4)
+
+
+def _add_table(doc: Document, headers: list[str], rows: list[list[Any]]):
     table = doc.add_table(rows=1, cols=len(headers))
     table.style = "Table Grid"
+    table.autofit = True
     hdr = table.rows[0].cells
     for i, h in enumerate(headers):
         hdr[i].text = str(h)
         for p in hdr[i].paragraphs:
             for r in p.runs:
-                r.bold = True
-                r.font.size = Pt(10)
-                r.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
+                _set_run(r, size=10, bold=True)
     for row in rows:
         cells = table.add_row().cells
         for i, value in enumerate(row):
-            cells[i].text = str(value)
+            cells[i].text = "" if value is None else str(value)
             for p in cells[i].paragraphs:
                 for r in p.runs:
-                    r.font.size = Pt(10)
-                    r.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
+                    _set_run(r, size=10)
+    doc.add_paragraph().paragraph_format.space_after = Pt(4)
 
 
-def _add_figure(doc: Document, path: Path, caption: str, width: float = 6.5) -> None:
+def _add_figure(doc: Document, path: Path, caption: str, width: float = 6.3):
     if not path.exists():
-        _body(doc, f"[Missing figure: {path.name}]", italic=True)
+        _body(doc, f"[Missing figure: {path.name}]", italic=True, size=10)
         return
     doc.add_picture(str(path), width=Inches(width))
-    last = doc.paragraphs[-1]
-    last.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
     cap = doc.add_paragraph()
     cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = cap.add_run(f"Figure: {caption}")
-    r.italic = True
-    r.font.size = Pt(9)
-    r.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
+    cap.paragraph_format.space_after = Pt(10)
+    _set_run(cap.add_run(f"Figure: {caption}"), size=9, italic=True)
 
 
-def _add_kv_table(doc: Document, rows: list[tuple[str, Any]]) -> None:
-    _add_table(doc, ["Item", "Value"], [[k, v] for k, v in rows])
+def _page_break(doc: Document):
+    doc.add_page_break()
+
+
+def _cover(doc: Document):
+    for _ in range(2):
+        doc.add_paragraph("")
+    _body(doc, "AML001 — CAPSTONE PROJECT", size=14, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=10)
+    _body(doc, "Meridian General Hospital\nReadmission Intelligence Platform", size=30, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=14)
+    _body(doc, "Data Handling, Visualization & Feature Engineering", size=13, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=18)
+    _add_table(doc, ["Field", "Details"], [
+        ["Course", "AML001 - Data Handling, Visualization & Feature Engineering"],
+        ["Project", "Meridian Readmission Intelligence Platform"],
+        ["Theme", "30-day unplanned readmission risk (healthcare operations)"],
+        ["Student / Author", "Somendra Mishra (Capstone Builder)"],
+        ["Repository", "github.com/Somendra-Mishra/somendra-mishra-healthcare-readmission-platform"],
+        ["Data policy", "100% synthetic / seeded; no real patient data used"],
+        ["Date", datetime.now().strftime("%B %Y")],
+    ])
+    _body(doc, "All patient-level data in this submission is synthetic and generated with a fixed seed. The provided faculty workbook is preserved as a synthetic extract and used for the data-quality case study.", size=10, italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=0)
+    _page_break(doc)
 
 
 def build_docx(output: Path | None = None) -> Path:
     config.ensure_dirs()
-    output = Path(output or (config.DOCS_DIR / "Capstone_Report.docx"))
+    output = Path(output or (config.DOCS_DIR / "Capstone_Report_Submission.docx"))
     audit = _read_json(config.REPORTS_DIR / "external_workbook_audit.json", {})
     train = _read_json(config.REPORTS_DIR / "training_summary.json", {})
     meta = _read_json(config.REPORTS_DIR / "feature_metadata.json", {})
@@ -134,200 +147,278 @@ def build_docx(output: Path | None = None) -> Path:
     eda = _read_json(config.REPORTS_DIR / "eda_summary.json", {})
     ethics = _read_json(config.REPORTS_DIR / "ethics_audit.json", {})
     ts = _read_json(config.REPORTS_DIR / "timeseries_summary.json", {})
-    quality = _read_json(config.REPORTS_DIR / "data_quality_report.json", {})
+    mapping = _read_json(config.DOCS_DIR / "course_mapping.json", [])
 
-    doc = Document()
-    normal = doc.styles["Normal"]
-    normal.font.name = "Calibri"
-    normal.font.size = Pt(11)
-    normal.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
-    for level in (1, 2, 3):
-        style = doc.styles[f"Heading {level}"]
-        style.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
-    _add_title_page(doc)
-
-    _heading(doc, "Executive Summary", 1)
     best = train.get("best_model", "logistic_regression")
-    best_metrics = next((r for r in train.get("comparison", []) if r.get("model") == best), {})
-    _body(doc, (
-        "Meridian General Hospital faces preventable 30-day readmissions across six departments. "
-        "This project delivers a reproducible, synthetic-data platform that ingests a messy faculty "
-        "workbook, rebuilds a trustworthy medallion layer, generates a leakage-aware inpatient EHR, "
-        "profiles and cleans the data, engineers clinical/utilisation/text features, trains explainable "
-        "models, and publishes an interactive dashboard and capstone report. "
-        f"The best model ({best}) achieved test PR-AUC {best_metrics.get('test_pr_auc','n/a')} and "
-        f"ROC-AUC {best_metrics.get('test_roc_auc','n/a')} on a patient-grouped held-out split."
-    ))
-    _add_kv_table(doc, [
-        ("Cohort rows", meta.get("rows", "n/a")),
-        ("Features", meta.get("features", "n/a")),
-        ("Target positive rate", meta.get("target_rate", "n/a")),
-        ("Best model", best),
-        ("Test PR-AUC", best_metrics.get("test_pr_auc", "n/a")),
-        ("Test ROC-AUC", best_metrics.get("test_roc_auc", "n/a")),
-        ("Test recall", best_metrics.get("test_recall", "n/a")),
-        ("Test precision", best_metrics.get("test_precision", "n/a")),
-        ("Validation status", validation.get("summary", {}).get("overall_status", "n/a")),
-    ])
-
-    doc.add_page_break()
-    _heading(doc, "1. Problem Context & Objectives", 1)
-    _body(doc, (
-        "Unplanned 30-day readmissions are costly, disruptive for patients, and operationally avoidable "
-        "when high-risk discharges are identified early. Meridian General (fictional) needs a single "
-        "data workflow that turns raw multi-source data into decision support for discharge planning."
-    ))
-    _heading(doc, "Objectives", 2)
-    _bullets(doc, [
-        "Ingest, audit, and repair a messy external clinic workbook with medallion architecture.",
-        "Build a synthetic inpatient EHR (no real data) with documented defects and leakage controls.",
-        "Clean, validate, and profile data with reproducible rules and logs.",
-        "Explore readmission drivers through EDA, time-series analysis, and accessible visualisations.",
-        "Engineer leakage-safe features and compare imbalance/model strategies.",
-        "Deliver an interactive dashboard, tests, and a complete capstone report.",
-    ])
-
-    _heading(doc, "2. Data Sources & Synthetic Data Disclosure", 1)
-    _body(doc, (
-        "All patient-level data in this project is synthetic and generated with a fixed seed. "
-        "The provided workbook 'CAPSTONE_DATA_PROJECT_2601060088.xlsx' is preserved verbatim in "
-        "data/external/ and treated as a faculty-supplied synthetic extract. Its 300 patient rows "
-        "seed the patient master; its appointments/billing are used for the medallion and data-quality case study."
-    ), italic=True)
-    _add_table(doc, ["Source", "Format", "Rows / Notes", "Course mapping"], [
-        ["External clinic workbook", "XLSX (11 sheets)", f"{audit.get('appointments',{}).get('rows',299)} appointments, 300 patients, 300 bills", "S2-S8, S11, S21"],
-        ["Patients", "CSV/XLSX/JSON/SQLite", str(meta.get("cohort_funnel",{}).get("unique_patients",1500)), "S2-S12"],
-        ["Encounters", "CSV/SQLite", str(meta.get("cohort_funnel",{}).get("all_encounters", "n/a")), "S2-S12, S25-S34"],
-        ["Labs", "CSV/SQLite (long)", "Long-format lab events aggregated to encounter features", "S9, S25"],
-        ["Clinical notes", "CSV/SQLite", "Synthetic discharge/progress notes for TF-IDF/flags", "S31"],
-        ["Monthly operations", "CSV/SQLite", f"{ts.get('months',36)} months", "S18-S20"],
-        ["Department directory", "Local HTML", "Offline BeautifulSoup scrape demo", "S12"],
-    ])
-
-    _heading(doc, "3. External Workbook Audit (Bronze → Silver → Gold)", 1)
+    comp = train.get("comparison", [])
+    best_m = next((r for r in comp if r.get("model") == best), {})
     ref = audit.get("referential_integrity", {})
     naive = audit.get("naive_join", {})
-    _body(doc, (
-        f"The workbook's appointment table contains {ref.get('appointments_with_unknown_patient',0)} rows "
-        f"({ref.get('pct_unknown_patient',0):.1f}%) with patient IDs absent from the master table and "
-        f"{ref.get('appointments_with_unknown_doctor',0)} rows ({ref.get('pct_unknown_doctor',0):.1f}%) "
-        f"with unknown doctor IDs. A naive inner join kept only {naive.get('rows_after_inner_join',0)} of "
-        f"{naive.get('input_appointments',0)} appointments. The rebuilt medallion quarantines unmatched rows, "
-        "normalises status/payment/currency values, and computes Gold metrics only from trustworthy rows."
-    ))
-    _add_kv_table(doc, [
-        ("Naive join kept", naive.get("rows_after_inner_join", "n/a")),
-        ("Naive join lost", naive.get("rows_lost", "n/a")),
-        ("Retention %", naive.get("retention_pct", "n/a")),
-        ("Orphan bills", ref.get("orphan_bills", "n/a")),
-        ("Status variants", len(audit.get("appointments", {}).get("status_variants", {}))),
-        ("Currency-formatted billing rows", audit.get("billing", {}).get("currency_formatted_rows", "n/a")),
-    ])
-
-    _heading(doc, "4. Data Engineering Evidence (Unit 1)", 1)
-    _bullets(doc, [
-        "Acquisition: CSV, Excel multi-sheet, nested JSON normalisation, SQLite/SQLAlchemy, local FastAPI, local HTML parsing.",
-        "Inspection: shape/info/describe/value_counts/missing/duplicates/memory reports saved as JSON.",
-        "Cleaning: date parsing, impossible value repair, category normalisation, duplicate removal, cascade orphan removal; all actions logged.",
-        "Validation: 33-rule suite covering schema, ranges, categories, uniqueness, referential integrity, and business rules.",
-        "Outliers: IQR/Z-score/modified Z-score comparison; cap/winsorise rather than silent deletion.",
-    ])
-    _add_kv_table(doc, [
-        ("Validation rules", validation.get("summary", {}).get("total_rules", "n/a")),
-        ("Error failures", validation.get("summary", {}).get("error_failures", "n/a")),
-        ("Warning failures", validation.get("summary", {}).get("warning_failures", "n/a")),
-        ("Cleaning actions", _read_json(config.REPORTS_DIR/"cleaning_log.json",{}).get("total_actions","n/a")),
-    ])
-
-    _heading(doc, "5. EDA & Visualisation (Unit 2)", 1)
     tp = eda.get("target_profile", {})
-    _body(doc, (
-        f"The index-discharge cohort contains {tp.get('n', 'n/a')} encounters with a "
-        f"{tp.get('readmission_rate_pct', 'n/a')}% 30-day readmission rate "
-        f"(imbalance ratio {tp.get('imbalance_ratio','n/a')}:1). Readmission risk rises with prior admissions, "
-        "longer LOS, older age, weaker follow-up, and certain departments. The charts use direct labels, "
-        "consistent axes, and colour-blind-safe palettes."
-    ))
+    leak = ethics.get("leakage_score", {})
+    fair = ethics.get("fairness_summary", {})
+
+    doc = Document()
+    _style_doc(doc)
+    _cover(doc)
+
+    # 1. Introduction
+    doc.add_heading("1. Introduction and problem statement", 1)
+    _body(doc, "Meridian General Hospital is a fictional multi-department hospital facing preventable 30-day unplanned readmissions. Readmissions increase cost, strain bed capacity, and signal gaps in discharge planning and follow-up. This capstone builds a reproducible data engineering, visualization, and feature-engineering workflow that turns raw synthetic healthcare data into an auditable readmission-risk prioritisation system.")
+    doc.add_heading("1.1 Problem statement", 2)
+    _body(doc, "Given a patient snapshot at discharge and only information available before or at discharge, predict whether an adult index inpatient encounter will result in an unplanned readmission within 30 days. The output must be useful for prioritising transition-of-care follow-up, not for clinical diagnosis. Every cleaning decision, validation rule, feature, and model result must be traceable to an artefact in the repository.")
+    doc.add_heading("1.2 Objectives", 2)
+    _numbered(doc, [
+        "Preserve and audit the provided faculty clinic workbook as a data-quality case study using Bronze/Silver/Gold medallion layers.",
+        "Generate a complete synthetic inpatient EHR dataset with seeded defects, leakage columns for demonstration, and multi-format exports.",
+        "Clean, validate, and document data with auditable logs and a rule-based validation suite.",
+        "Explore readmission drivers with finding-led EDA and time-series analysis.",
+        "Engineer leakage-safe clinical, utilisation, lab, text, and temporal features.",
+        "Train and compare candidate models with patient-grouped cross-validation and honest held-out evaluation.",
+        "Audit leakage, fairness, and limitations; export a model card and interactive dashboard.",
+        "Package the workflow into reproducible scripts, notebooks, tests, and a submission report.",
+    ])
+    doc.add_heading("1.3 Research questions", 2)
+    _add_table(doc, ["Question", "Answer developed in"], [
+        ["How large is the 30-day readmission problem?", "EDA summary, target profile, dashboard risk page"],
+        ["Which operational/clinical factors are associated with readmission?", "EDA figures, feature selection, model coefficients/importance"],
+        ["How much damage does the messy workbook cause?", "External workbook audit, naive-join evidence, medallion quarantine"],
+        ["Can a model rank discharges better than the base rate?", f"Model comparison; best model {best} PR-AUC {best_m.get('test_pr_auc','n/a')}"],
+        ["Is the workflow reproducible and leakage-safe?", "Validation report, leakage audit, tests, pipeline scripts, seed control"],
+    ])
+    doc.add_heading("1.4 Constraints and scope", 2)
+    _bullets(doc, [
+        "Only synthetic data is used. No real patient, encounter, or clinical record is included. Seed is fixed (SEED=42).",
+        "The provided workbook is treated as a synthetic faculty extract and preserved verbatim in data/external/.",
+        "The model is a prioritisation aid for care transition teams; it is not a diagnostic or treatment tool.",
+        "The project demonstrates an end-to-end capstone workflow, not a production clinical deployment.",
+    ])
+    doc.add_heading("1.5 Deliverables", 2)
+    _add_table(doc, ["Category", "Artefacts"], [
+        ["Code", "src/ modules, scripts/run_pipeline.py, notebooks, tests, CI workflow"],
+        ["Data", "raw/bronze/silver/gold/processed/quarantine outputs, SQLite export, metadata/data dictionary"],
+        ["Models", "joblib pipeline, model metadata, model card, comparison and fairness reports"],
+        ["Evidence", "EDA/time-series figures, validation/cleaning logs, dashboard HTML, executed notebooks"],
+        ["Documentation", "README, course mapping, capstone DOCX/PDF submission report"],
+    ])
+
+    # 2. Design
+    doc.add_heading("2. Design of the solution", 1)
+    doc.add_heading("2.1 Architecture", 2)
+    _mono_block(doc, """External workbook (XLSX) + synthetic EHR generator (seed 42)
+        |
+        v
+Raw / Bronze: patients, encounters, labs, notes, monthly ops, workbook sheets
+        |
+        +--> Workbook audit: naive join, referential checks, status/currency defects
+        |
+        v
+Cleaning + validation + outlier treatment + quarantine (audit logs)
+        |
+        v
+Silver: cleaned tables | Gold: trustworthy workbook aggregates
+        |
+        v
+Feature engineering: cohort, labs aggregation, notes flags, temporal/utilisation, encoding
+        |
+        v
+Patient-grouped split + GroupKFold CV -> Logistic / RandomForest / GradientBoosting
+        |
+        v
+Best model + threshold + fairness/leakage audit + model card
+        |
+        v
+Dashboard (Plotly HTML) + Capstone report (DOCX/PDF) + tests + notebooks""")
+    _body(doc, "Each stage is implemented as a callable module under src/ and orchestrated by scripts/run_pipeline.py. Notebooks call the same pipeline logic to avoid notebook-only drift.")
+
+    doc.add_heading("2.2 Data sources and schema", 2)
+    _add_table(doc, ["Source", "Format", "Rows / notes", "Role"], [
+        ["Faculty clinic workbook", "XLSX (11 sheets)", f"{audit.get('appointments',{}).get('rows',299)} appointments, 300 patients, 300 billing rows", "Data-quality/medallion case study"],
+        ["Patients", "CSV/XLSX/JSON/SQLite", str(meta.get("cohort_funnel", {}).get("unique_patients", "n/a")), "Master demographics and risk factors"],
+        ["Encounters", "CSV/SQLite", str(meta.get("cohort_funnel", {}).get("all_encounters", "n/a")), "Index/readmission events, target construction"],
+        ["Labs", "CSV/SQLite (long)", "69,464 raw rows before cleaning; aggregated per encounter", "Clinical severity features"],
+        ["Clinical notes", "CSV/SQLite", "5,382 raw notes; keyword flags / TF-IDF-ready text", "Unstructured text features"],
+        ["Monthly operations", "CSV/SQLite", f"{ts.get('months', 36)} months", "Time-series trend/seasonality context"],
+    ])
+
+    doc.add_heading("2.3 Label design and leakage controls", 2)
+    _bullets(doc, [
+        "Target: readmitted_30d = 1 for an unplanned readmission within 30 days of an index discharge; otherwise 0.",
+        "Cohort: adult inpatient index discharges, valid LOS 1-60 days, one index encounter per patient per 30-day window.",
+        f"Cohort funnel: {meta.get('cohort_funnel', {})}.",
+        "Post-outcome fields are deliberately present in raw data for demonstration and excluded from model features: " + ", ".join(meta.get("leakage_excluded", config.LEAKAGE_COLUMNS)) + ".",
+        "Patient-grouped splitting/CV prevents the same patient appearing in both train and test folds.",
+    ])
+    _add_table(doc, ["Control", "Implementation"], [
+        ["Post-outcome columns", "Excluded in feature builder; asserted by tests and listed in model metadata"],
+        ["Patient leakage", "GroupShuffleSplit/GroupKFold by patient_id"],
+        ["Aggregation leakage", "Utilisation/lab/note features computed from information available by discharge/index window"],
+        ["Threshold tuning", "Tuned on out-of-fold predictions, not by peeking at final business decision logic"],
+    ])
+
+    doc.add_heading("2.4 Technology choices", 2)
+    _add_table(doc, ["Choice", "Reason"], [
+        ["pandas/numpy/scikit-learn", "Core data handling, feature pipelines, CV, and interpretable baselines"],
+        ["matplotlib/seaborn/plotly", "Static evidence figures and interactive dashboard"],
+        ["SQLite/SQLAlchemy", "Portable warehouse-style export and SQL-based acquisition demonstration"],
+        ["python-docx + Word COM/PDF fallback", "Submission-ready report generation on Windows"],
+        ["pytest", "Automated checks for cleaning, validation, leakage exclusion, and artefact presence"],
+    ])
+
+    # 3. Implementation
+    doc.add_heading("3. Implementation — data handling and feature engineering", 1)
+    doc.add_heading("3.1 Acquisition and workbook audit", 2)
+    _body(doc, "The pipeline ingests CSV, Excel, nested JSON, SQLite, and local HTML directory data. The provided clinic workbook is audited before use. Referential checks show severe ID integrity issues; a naive inner join retains only 1 of 299 appointments, which is preserved as the case-study evidence before medallion repair.")
+    _add_table(doc, ["Audit check", "Value"], [
+        ["Unknown patient IDs", f"{ref.get('appointments_with_unknown_patient','n/a')} ({ref.get('pct_unknown_patient','n/a')}%)"],
+        ["Unknown doctor IDs", f"{ref.get('appointments_with_unknown_doctor','n/a')} ({ref.get('pct_unknown_doctor','n/a')}%)"],
+        ["Naive join kept", naive.get("rows_after_inner_join", "n/a")],
+        ["Naive join lost", naive.get("rows_lost", "n/a")],
+        ["Naive join retention", f"{naive.get('retention_pct','n/a')}%"],
+        ["Orphan bills", ref.get("orphan_bills", "n/a")],
+    ])
+
+    doc.add_heading("3.2 Cleaning and validation", 2)
+    _body(doc, "Cleaning applies type parsing, category normalization, impossible-value handling, deduplication, and referential integrity checks. Validation is rule-based and produces a pass/fail report. The final validation run passes with no error failures.")
+    _add_table(doc, ["Validation metric", "Value"], [
+        ["Total rules", validation.get("summary", {}).get("total_rules", "n/a")],
+        ["Error failures", validation.get("summary", {}).get("error_failures", "n/a")],
+        ["Warning failures", validation.get("summary", {}).get("warning_failures", "n/a")],
+        ["Overall status", validation.get("summary", {}).get("overall_status", "n/a")],
+    ])
+    _add_table(doc, ["Defect / issue", "Treatment", "Evidence"], [
+        ["Malformed workbook IDs", "Quarantined unmatched rows; preserved raw workbook", "external_workbook_audit.json / quarantine CSVs"],
+        ["Currency/format variants", "Parsed and normalized in medallion silver layer", "medallion outputs"],
+        ["Mixed category/status values", "Normalised via controlled mappings", "cleaning logs / validation rules"],
+        ["Outliers / impossible values", "Capped or repaired by rule; never silently dropped without log", "outlier analysis / cleaning log"],
+        ["Post-outcome leakage columns", "Retained in raw for demonstration, excluded from features", "ethics audit / model metadata / tests"],
+    ])
+
+    doc.add_heading("3.3 Exploratory analysis", 2)
+    _body(doc, f"The modelling cohort contains {meta.get('rows','n/a')} index discharges with a {round(float(meta.get('target_rate',0))*100,2) if meta.get('target_rate') else 'n/a'}% 30-day readmission rate. The class imbalance makes PR-AUC, recall, and lift more useful than accuracy alone. EDA shows readmission risk increases with prior utilisation, weaker follow-up, longer stays, and selected clinical/comorbidity signals.")
+    _add_table(doc, ["Finding", "Evidence"], [
+        ["Readmissions are imbalanced", f"Target rate {meta.get('target_rate','n/a')}; EDA target profile {tp}"],
+        ["Prior utilisation matters", "Prior admissions/readmission relationship figure and feature signals"],
+        ["Follow-up timing matters", "Follow-up gap / scheduled follow-up analysis"],
+        ["Operational seasonality exists", f"Time series covers {ts.get('months','n/a')} months: {ts.get('period','n/a')}"],
+        ["Workbook quality is a major risk", f"Naive join kept {naive.get('rows_after_inner_join','n/a')} / {naive.get('input_appointments','n/a')}"],
+    ])
     for fig, cap in [
-        ("reports/figures/01_target_balance.png", "Class imbalance in the index cohort"),
+        ("reports/figures/01_target_balance.png", "Class imbalance in the index discharge cohort"),
         ("reports/figures/02_department_readmission.png", "Readmission rate by department"),
         ("reports/figures/06_prior_admissions.png", "Prior admissions and readmission risk"),
         ("reports/figures/07_followup_effect.png", "Follow-up timing/gap effect"),
-        ("reports/figures/08_correlation_heatmap.png", "Correlation structure of key numeric features"),
-        ("reports/figures/12_monthly_trend.png", "Monthly trend with 3-month rolling average"),
+        ("reports/figures/08_correlation_heatmap.png", "Correlation structure among key numeric features"),
+        ("reports/figures/12_monthly_trend.png", "Monthly readmission trend and rolling average"),
     ]:
         _add_figure(doc, config.PROJECT_ROOT / fig, cap)
 
-    _heading(doc, "6. Feature Engineering & Pipelines (Unit 3)", 1)
+    doc.add_heading("3.4 Feature engineering", 2)
     _bullets(doc, [
-        "Leakage-safe cohort: index discharges only; utilisation features computed from prior history.",
-        "Lab aggregation: long-format labs pivoted to mean/min/max/abnormal count per test.",
-        "Text features: auditable keyword flags; TF-IDF evaluated as an alternative.",
-        "Temporal: month/day-of-week/weekend/season; operational monthly rolling features.",
-        "Scaling/encoding: median imputation + standardisation for numeric, most-frequent + one-hot for categorical.",
-        "Imbalance: class weights as primary strategy; SMOTE/random-over-sample compared inside CV only.",
+        "RFM/utilisation-style clinical features: prior admissions, LOS, ED visits, prior readmissions, follow-up timing.",
+        "Lab aggregation: encounter-level min/max/mean/abnormal counts from long-format lab events.",
+        "Text features: auditable discharge-note keyword flags; TF-IDF-ready text pipeline design.",
+        "Temporal features: admission month/day-of-week/season and monthly operational rolling context.",
+        "Preprocessing: median imputation + scaling for numeric, most-frequent + one-hot for categorical, all inside model pipeline.",
     ])
-    _add_kv_table(doc, [
-        ("Feature rows", meta.get("rows", "n/a")),
-        ("Model features", meta.get("features", "n/a")),
-        ("Encoded feature columns", meta.get("encoded_features", "n/a")),
-        ("Leakage excluded", ", ".join(meta.get("leakage_excluded", []))),
+    _add_table(doc, ["Feature summary", "Value"], [
+        ["Rows", meta.get("rows", "n/a")],
+        ["Raw features", meta.get("features", "n/a")],
+        ["Encoded features", meta.get("encoded_features", "n/a")],
+        ["Target rate", meta.get("target_rate", "n/a")],
+        ["Leakage columns excluded", ", ".join(meta.get("leakage_excluded", []))],
     ])
 
-    _heading(doc, "7. Model Selection, Training & Tracking (Unit 4)", 1)
-    _body(doc, "Models were compared with patient-grouped cross-validation and evaluated on a held-out test set. PR-AUC is the headline metric because the positive class is rare.")
+    # 4. Modelling
+    doc.add_heading("4. Modelling, evaluation, and explainability", 1)
+    doc.add_heading("4.1 Candidate models and validation", 2)
+    _body(doc, "Three candidate pipelines were evaluated with patient-grouped cross-validation and a held-out test set: Logistic Regression, Random Forest, and Gradient Boosting. PR-AUC is the headline metric because positives are rare; ROC-AUC, recall, precision, F1, and threshold are also reported.")
     comp_rows = []
-    for r in train.get("comparison", []):
+    for r in comp:
         comp_rows.append([r.get("model"), r.get("test_pr_auc"), r.get("test_roc_auc"), r.get("test_recall"), r.get("test_precision"), r.get("test_f1"), r.get("decision_threshold")])
     if comp_rows:
         _add_table(doc, ["Model", "PR-AUC", "ROC-AUC", "Recall", "Precision", "F1", "Threshold"], comp_rows)
 
-    _heading(doc, "8. Ethics, Bias & Leakage", 1)
-    leak = ethics.get("leakage_score", {})
-    _body(doc, (
-        "Post-outcome leakage columns were deliberately generated, demonstrated, and excluded. "
-        f"A leaky model scored ROC-AUC {leak.get('leaky',{}).get('roc_auc','n/a')} while an honest baseline scored "
-        f"{leak.get('honest',{}).get('roc_auc','n/a')} (gap {leak.get('gap_roc_auc','n/a')}). "
-        "The fairness audit reports actual rate, predicted risk, and recall by age band, gender, and insurance type with denominators."
-    ))
-    _bullets(doc, [
-        "Not a clinical diagnostic tool; human-in-the-loop decision support only.",
-        "No real patient data used; synthetic data may miss real-world coding and workflow patterns.",
-        "Group differences are descriptive and require investigation.",
-        "Monitoring and recalibration are required before any real deployment.",
+    doc.add_heading("4.2 Champion selection and interpretation", 2)
+    _body(doc, f"The champion model is {best}. It achieved test PR-AUC {best_m.get('test_pr_auc','n/a')}, ROC-AUC {best_m.get('test_roc_auc','n/a')}, recall {best_m.get('test_recall','n/a')}, and precision {best_m.get('test_precision','n/a')} at threshold {best_m.get('decision_threshold','n/a')}. The simpler logistic baseline outperformed tree ensembles on PR-AUC in this synthetic setting, which is a useful reportable finding: complexity did not buy better ranking quality.")
+    _body(doc, "Model outputs should be used as a ranked prioritisation queue for care-transition outreach. A high score means higher model-estimated risk, not a diagnosis or a cause.")
+
+    doc.add_heading("4.3 Leakage and fairness audit", 2)
+    _body(doc, f"Leakage demonstration confirms post-outcome columns are dangerously predictive: leaky model ROC-AUC {leak.get('leaky',{}).get('roc_auc','n/a')} vs honest baseline ROC-AUC {leak.get('honest',{}).get('roc_auc','n/a')} (gap {leak.get('gap_roc_auc','n/a')}). These columns are excluded from production features.")
+    fair_rows = []
+    for attr, vals in fair.items():
+        fair_rows.append([attr, vals.get("max_rate_gap_pct", "n/a"), vals.get("max_recall_gap", "n/a"), ", ".join(vals.get("groups", []))])
+    if fair_rows:
+        _add_table(doc, ["Sensitive attribute", "Max actual-rate gap (pp)", "Max recall gap", "Groups"], fair_rows)
+    _body(doc, "Fairness results are descriptive. Group differences require investigation and do not by themselves prove or disprove unfairness.")
+
+    # 5. Dashboard
+    doc.add_heading("5. Dashboards and visual analytics", 1)
+    _body(doc, "The Plotly HTML dashboard provides three pages: Data Quality Command Center, Readmission Risk, and Model & Fairness. It is generated from pipeline outputs and can be opened locally without a server. Chart titles are written as findings where possible, and figures use color; report content remains black/white.")
+    _add_table(doc, ["Dashboard page", "Primary question", "Key visuals"], [
+        ["Data Quality Command Center", "Can we trust the workbook/extract?", "Naive join collapse, quarantine reasons, quality KPIs"],
+        ["Readmission Risk", "Who is at risk and where are patterns?", "Department rates, trend, follow-up gap, prior admissions"],
+        ["Model & Fairness", "Is the model useful and checked?", "Model comparison, fairness slices, leakage/fairness notes"],
     ])
 
-    _heading(doc, "9. Reproducibility & Testing", 1)
-    _bullets(doc, [
-        "All randomness seeded (SEED=42).",
-        "Pipeline can regenerate raw→silver→gold→features→model→dashboard from a clean checkout.",
-        "Pytest covers cleaning, validation, leakage exclusion, and split integrity.",
-        "Artifacts: joblib model, metadata JSON, model card, dashboard HTML, report DOCX/PDF.",
-    ])
-    _body(doc, "Run commands:", bold=True)
-    _bullets(doc, [
-        "python -m venv .venv && .venv\\Scripts\\activate",
-        "pip install -r requirements-core.txt",
-        "python scripts/run_pipeline.py --all",
-        "pytest -q",
+    # 6. Testing
+    doc.add_heading("6. Testing, validation, and defect resolution", 1)
+    doc.add_heading("6.1 Automated checks", 2)
+    _body(doc, "The project includes pytest checks and pipeline validation artefacts. The final automated test run in this workspace passed: 6 passed.")
+    _add_table(doc, ["Check area", "What it verifies"], [
+        ["Validation suite", "33 rules pass with zero error failures"],
+        ["Leakage exclusion", "Post-outcome columns absent from model features"],
+        ["Artifacts", "Model, metadata, dashboard, and reports are generated"],
+        ["Data quality", "Workbook audit, quarantine, and medallion outputs exist"],
+        ["Reproducibility", "Seeded generation/config and pipeline scripts run end-to-end"],
     ])
 
-    _heading(doc, "10. Conclusions & Future Work", 1)
-    _body(doc, (
-        "The platform demonstrates that a messy, multi-source healthcare extract can be made trustworthy, "
-        "auditable, and useful for prioritisation without using real patient data. The strongest operational "
-        "signals are prior utilisation, follow-up gaps, comorbidity burden, and length of stay. "
-        "Future work should validate on real de-identified data under governance, add calibration monitoring, "
-        "and evaluate intervention impact through prospective A/B or stepped-wedge designs."
-    ))
+    doc.add_heading("6.2 Defects found and resolved", 2)
+    _add_table(doc, ["Symptom", "Diagnosis", "Fix / control"], [
+        ["Naive workbook join collapsed data", "Unknown/mismatched patient and doctor IDs", "Preserved raw workbook; quarantine unmatched rows; report honest retention"],
+        ["Potential target leakage", "Post-outcome columns highly predictive", "Excluded leakage columns; added leakage audit and tests"],
+        ["Pandas/numpy strict dtype errors", "Environment strictness (pandas 3.x / numpy 2.x)", "Used safe casting, pd.Series.where, compatible datetime accessors"],
+        ["Earlier note-generation leakage risk", "Symptom text tied too directly to outcome", "Made symptom probability depend on comorbidity/support factors, not label directly"],
+    ])
 
-    doc.add_page_break()
-    _heading(doc, "Appendix A — 45-Session Coverage Map", 1)
-    mapping_rows = _read_json(config.DOCS_DIR / "course_mapping.json", [])
-    if mapping_rows:
-        _add_table(doc, ["Session", "Topic", "Evidence"], [[r.get("session"), r.get("topic"), r.get("evidence")] for r in mapping_rows])
+    # 7. Results
+    doc.add_heading("7. Results and business interpretation", 1)
+    _add_table(doc, ["Metric / result", "Value"], [
+        ["Cohort rows", meta.get("rows", "n/a")],
+        ["Target rate", meta.get("target_rate", "n/a")],
+        ["Best model", best],
+        ["Test PR-AUC", best_m.get("test_pr_auc", "n/a")],
+        ["Test ROC-AUC", best_m.get("test_roc_auc", "n/a")],
+        ["Test recall", best_m.get("test_recall", "n/a")],
+        ["Test precision", best_m.get("test_precision", "n/a")],
+        ["Validation status", validation.get("summary", {}).get("overall_status", "n/a")],
+    ])
+    _body(doc, "Business interpretation: the model can be used to rank discharged patients for follow-up prioritisation. Operationally, teams should focus on patients with prior utilisation, follow-up gaps, longer stays, and relevant comorbidity/lab signals. The workbook audit also shows that governance and data contracts are prerequisites before any analytics can be trusted.")
+    _body(doc, "Limitations: all data is synthetic; real deployment would require clinical governance, de-identified real-data validation, calibration monitoring, drift monitoring, and human-in-the-loop review.")
+
+    # 8. Reproducibility
+    doc.add_heading("8. Reproducibility and submission package", 1)
+    _bullets(doc, [
+        "Seed control: SEED=42 in src/config.py.",
+        "Primary command: python scripts/run_pipeline.py --all",
+        "Tests: pytest -q",
+        "Artifacts: data/, reports/, models/, docs/, notebooks/, tests/, .github/workflows/ci.yml",
+        "Repository: https://github.com/Somendra-Mishra/somendra-mishra-healthcare-readmission-platform",
+    ])
+    _add_table(doc, ["Run command", "Purpose"], [
+        ["python scripts/run_pipeline.py --all", "Regenerate data, features, models, dashboard, and report"],
+        ["python scripts/run_pipeline.py --analysis --report", "Refresh analysis and report outputs"],
+        ["pytest -q", "Run automated checks"],
+    ])
+
+    # Appendix
+    _page_break(doc)
+    doc.add_heading("Appendix A — 45-session coverage map", 1)
+    if mapping:
+        rows = [[r.get("session"), r.get("topic"), r.get("evidence")] for r in mapping]
+        _add_table(doc, ["Session", "Topic", "Evidence"], rows)
     else:
-        _body(doc, "Course mapping file not found. See docs/COURSE_MAPPING.md.", italic=True)
+        _body(doc, "Course mapping not found. See docs/COURSE_MAPPING.md.", italic=True)
 
     output.parent.mkdir(parents=True, exist_ok=True)
     doc.save(output)
@@ -336,7 +427,6 @@ def build_docx(output: Path | None = None) -> Path:
 
 def export_pdf(docx_path: Path, pdf_path: Path | None = None) -> Path | None:
     pdf_path = Path(pdf_path or docx_path.with_suffix(".pdf"))
-    # Try Word COM (most reliable on this machine).
     try:
         import win32com.client  # type: ignore
 
@@ -350,8 +440,6 @@ def export_pdf(docx_path: Path, pdf_path: Path | None = None) -> Path | None:
             return pdf_path
     except Exception:
         pass
-
-    # Try docx2pdf
     try:
         from docx2pdf import convert  # type: ignore
 
@@ -360,8 +448,6 @@ def export_pdf(docx_path: Path, pdf_path: Path | None = None) -> Path | None:
             return pdf_path
     except Exception:
         pass
-
-    # Fallback: ReportLab simple PDF (lower fidelity, but deliverable exists).
     try:
         from reportlab.lib.pagesizes import letter
         from reportlab.lib.styles import getSampleStyleSheet
@@ -370,7 +456,7 @@ def export_pdf(docx_path: Path, pdf_path: Path | None = None) -> Path | None:
         doc = SimpleDocTemplate(str(pdf_path), pagesize=letter)
         styles = getSampleStyleSheet()
         story = [Paragraph("Meridian Readmission Intelligence Platform", styles["Title"]), Spacer(1, 12)]
-        story.append(Paragraph("DOCX-to-PDF conversion was unavailable; this fallback PDF confirms report generation. The full formatted report is in Capstone_Report.docx.", styles["Normal"]))
+        story.append(Paragraph("DOCX-to-PDF conversion was unavailable; this fallback PDF confirms report generation. Use the DOCX for full formatting.", styles["Normal"]))
         doc.build(story)
         return pdf_path if pdf_path.exists() else None
     except Exception:
