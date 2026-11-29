@@ -39,14 +39,14 @@ def _add_title_page(doc: Document) -> None:
     title.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run = title.add_run("Meridian General Hospital\nReadmission Intelligence Platform")
     run.bold = True
-    run.font.size = Pt(30)
-    run.font.color.rgb = RGBColor(0x0F, 0x27, 0x44)
+    run.font.size = Pt(28)
+    run.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
 
     sub = doc.add_paragraph()
     sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r = sub.add_run("Capstone Project — Data Handling, Visualization & Feature Engineering (AML001)")
-    r.font.size = Pt(14)
-    r.font.color.rgb = RGBColor(0x44, 0x55, 0x66)
+    r.font.size = Pt(13)
+    r.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
 
     doc.add_paragraph("")
     meta = doc.add_paragraph()
@@ -58,6 +58,7 @@ def _add_title_page(doc: Document) -> None:
         "Data: 100% synthetic; no real patient data used"
     )
     m.font.size = Pt(11)
+    m.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
     doc.add_page_break()
 
 
@@ -71,28 +72,37 @@ def _body(doc: Document, text: str, bold: bool = False, italic: bool = False, si
     run.bold = bold
     run.italic = italic
     run.font.size = Pt(size)
+    run.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
     return p
 
 
 def _bullets(doc: Document, items: list[str]) -> None:
     for item in items:
         p = doc.add_paragraph(style="List Bullet")
-        p.add_run(item).font.size = Pt(11)
+        run = p.add_run(item)
+        run.font.size = Pt(11)
+        run.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
 
 
 def _add_table(doc: Document, headers: list[str], rows: list[list[Any]]) -> None:
     table = doc.add_table(rows=1, cols=len(headers))
-    table.style = "Light List Accent 1"
+    table.style = "Table Grid"
     hdr = table.rows[0].cells
     for i, h in enumerate(headers):
         hdr[i].text = str(h)
         for p in hdr[i].paragraphs:
             for r in p.runs:
                 r.bold = True
+                r.font.size = Pt(10)
+                r.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
     for row in rows:
         cells = table.add_row().cells
         for i, value in enumerate(row):
             cells[i].text = str(value)
+            for p in cells[i].paragraphs:
+                for r in p.runs:
+                    r.font.size = Pt(10)
+                    r.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
 
 
 def _add_figure(doc: Document, path: Path, caption: str, width: float = 6.5) -> None:
@@ -107,6 +117,7 @@ def _add_figure(doc: Document, path: Path, caption: str, width: float = 6.5) -> 
     r = cap.add_run(f"Figure: {caption}")
     r.italic = True
     r.font.size = Pt(9)
+    r.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
 
 
 def _add_kv_table(doc: Document, rows: list[tuple[str, Any]]) -> None:
@@ -129,6 +140,10 @@ def build_docx(output: Path | None = None) -> Path:
     normal = doc.styles["Normal"]
     normal.font.name = "Calibri"
     normal.font.size = Pt(11)
+    normal.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
+    for level in (1, 2, 3):
+        style = doc.styles[f"Heading {level}"]
+        style.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
     _add_title_page(doc)
 
     _heading(doc, "Executive Summary", 1)
